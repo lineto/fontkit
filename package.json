@@ -1,6 +1,6 @@
 {
   "name": "fontkit",
-  "version": "3.1.1",
+  "version": "3.1.1-lineto.1",
   "publishConfig": {
     "@lineto:registry": "https://gitlab.com/api/v4/projects/83374393/packages/npm/"
   },
