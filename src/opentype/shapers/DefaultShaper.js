@@ -20,6 +20,10 @@ const LOCAL_DIRECTIONAL_FEATURES = {
 export class DefaultShaper {
   static scripts = ['latn', 'DFLT'];
   static zeroMarkWidths = 'AFTER_GPOS';
+  // The features that, like in HarfBuzz, need ZWJ in their input and ZWNJ in
+  // their context, where GSUB skips them otherwise:
+  static manualZWJ = new Set();
+  static manualZWNJ = new Set();
   static plan(plan, glyphs, features) {
     // Plan the features we want to apply
     this.planPreprocessing(plan);
