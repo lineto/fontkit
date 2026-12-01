@@ -1,5 +1,5 @@
 # Builds the fork and publishes @lineto/fontkit to the lineto npm registry on
-# Forgejo. Runs when package.json changes on the `lineto` branch.
+# git.lineto.com. Runs when package.json changes on the `lineto` branch.
 name: Publish
 
 on:
