@@ -8,6 +8,7 @@
 - Return a WOFF2 glyph that is already loaded from `_getBaseGlyph`, so the layers of a WOFF2 COLR glyph no longer lose their glyph the second time they are read.
 - Mirror brackets and other characters with a Bidi_Mirroring_Glyph in right-to-left text like HarfBuzz, and apply `rtlm` only to the glyphs that were not mirrored
 - Give the glyphs of WOFF2 fonts their control box as `cbox`, like those of TrueType and WOFF fonts, instead of their tight bounding box, which also made the top side bearings of glyphs without vertical metrics fractional.
+- Move the outlines of variable TrueType glyphs by their varied left phantom point, like FreeType and HarfBuzz, so glyphs of fonts such as Skia are no longer drawn off their origin
 
 ### [3.1.1] - 15-12-2026
 
