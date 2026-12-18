@@ -7,6 +7,7 @@
 - Fix a crash when drawing a COLR layer that is a composite glyph, as in the Twemoji and OpenMoji fonts built with nanoemoji, and the empty layers it left in color glyphs drawn after it.
 - Return a WOFF2 glyph that is already loaded from `_getBaseGlyph`, so the layers of a WOFF2 COLR glyph no longer lose their glyph the second time they are read.
 - Mirror brackets and other characters with a Bidi_Mirroring_Glyph in right-to-left text like HarfBuzz, and apply `rtlm` only to the glyphs that were not mirrored
+- Give the glyphs of WOFF2 fonts their control box as `cbox`, like those of TrueType and WOFF fonts, instead of their tight bounding box, which also made the top side bearings of glyphs without vertical metrics fractional.
 
 ### [3.1.1] - 15-12-2026
 
