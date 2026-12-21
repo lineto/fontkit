@@ -9,6 +9,7 @@
 - Take the varied metrics of composite glyphs from the component with useMyMetrics, like HarfBuzz
 - Skip default ignorables such as soft hyphens when matching lookups, like HarfBuzz, so kerning and ligatures apply across them, except for joiners and hidden ones in GSUB
 - Mirror brackets, guillemets and other mirrored characters in right-to-left text like HarfBuzz, so they no longer point the wrong way in Arabic and Hebrew, and are kerned as the glyphs shown
+- Apply the abvm and blwm features in the default shaper like HarfBuzz, so fonts that list their Devanagari or other Indic mark positioning only under the DFLT or latn script position vowel signs and the virama
 
 ### [3.1.1] - 15-12-2026
 
