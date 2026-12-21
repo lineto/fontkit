@@ -12,6 +12,7 @@
 - Move the outlines of variable TrueType glyphs by their varied left phantom point, like FreeType and HarfBuzz, so glyphs of fonts such as Skia are no longer drawn off their origin
 - Vary the vertical advances of variable TrueType fonts with HVAR and vmtx tables but no VVAR by their gvar phantom points, like HarfBuzz (#424).
 - Take the varied metrics of composite glyphs from the component with useMyMetrics, like HarfBuzz
+- Apply the abvm and blwm features in the default shaper like HarfBuzz, so fonts that list their Devanagari or other Indic mark positioning only under the DFLT or latn script position vowel signs and the virama
 
 ### [3.1.1] - 15-12-2026
 

@@ -23,3 +23,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `left-phantom-variations.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has a weight axis from 400 to 800 and no HVAR table. At wght 800 gvar moves the left phantom point of its glyph a right by 51 and its right one by 81, without moving its points, and moves the left and right phantom points of its composite glyph b right by 30 and those of b's component c right by 70, without moving the offset of c.
 
 `empty-use-my-metrics.ttf` is a synthetic fixture made with fontTools. Its nbspace is a composite of its space, which has no glyph data, with the useMyMetrics flag. It has a weight axis from 100 to 900 with its default at 400, and at wght 900 gvar widens both glyphs by 100. HarfBuzz gives nbspace an advance of 350 there.
+
+`NotoSans/NotoSansDevanagari-DFLT.ttf` is a subset of `NotoSans/NotoSansDevanagari-Regular.ttf` (OFL) to the characters of `दु के र्`, made with fontTools' pyftsubset. Its GSUB and GPOS scripts `dev2` and `deva` were renamed to `DFLT` and `latn`, like in fonts that list their Devanagari lookups only under those scripts.
