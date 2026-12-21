@@ -8,6 +8,7 @@
 - Return a WOFF2 glyph that is already loaded from `_getBaseGlyph`, so the layers of a WOFF2 COLR glyph no longer lose their glyph the second time they are read.
 - Take the varied metrics of composite glyphs from the component with useMyMetrics, like HarfBuzz
 - Skip default ignorables such as soft hyphens when matching lookups, like HarfBuzz, so kerning and ligatures apply across them, except for joiners and hidden ones in GSUB
+- Mirror brackets, guillemets and other mirrored characters in right-to-left text like HarfBuzz, so they no longer point the wrong way in Arabic and Hebrew, and are kerned as the glyphs shown
 
 ### [3.1.1] - 15-12-2026
 

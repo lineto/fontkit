@@ -3,6 +3,7 @@ import UnicodeLayoutEngine from './UnicodeLayoutEngine';
 import GlyphRun from './GlyphRun';
 import GlyphPosition from './GlyphPosition';
 import * as Script from './Script';
+import { getMirror } from './mirroring';
 import { isDefaultIgnorable } from '../utils';
 import AATLayoutEngine from '../aat/AATLayoutEngine';
 import OTLayoutEngine from '../opentype/OTLayoutEngine';
@@ -39,6 +40,9 @@ export default class LayoutEngine {
       }
 
       var glyphs = this.font.glyphsForString(string);
+      if ((direction || Script.direction(script)) === 'rtl') {
+        this.mirrorGlyphs(glyphs);
+      }
     } else {
       // Attempt to detect the script from the glyph code points if not provided.
       if (script == null) {
@@ -132,6 +136,22 @@ export default class LayoutEngine {
 
       this.kernProcessor.process(glyphRun.glyphs, glyphRun.positions);
       glyphRun.features.kern = true;
+    }
+  }
+
+  mirrorGlyphs(glyphs) {
+    // Like HarfBuzz, map mirrored characters in right-to-left text, such as
+    // brackets and guillemets, to their mirror when the font has a glyph for
+    // it, and keep their own code points on the glyph:
+    for (let i = 0; i < glyphs.length; i++) {
+      let [codePoint, variationSelector] = glyphs[i].codePoints;
+      let mirror = getMirror(codePoint);
+      if (mirror && this.font.hasGlyphForCodePoint(mirror)) {
+        glyphs[i] = this.font.getGlyph(
+          this.font._cmapProcessor.lookup(mirror, variationSelector),
+          glyphs[i].codePoints,
+        );
+      }
     }
   }
 
