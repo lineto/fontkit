@@ -13,6 +13,7 @@
 - Vary the vertical advances of variable TrueType fonts with HVAR and vmtx tables but no VVAR by their gvar phantom points, like HarfBuzz (#424).
 - Take the varied metrics of composite glyphs from the component with useMyMetrics, like HarfBuzz
 - Apply the abvm and blwm features in the default shaper like HarfBuzz, so fonts that list their Devanagari or other Indic mark positioning only under the DFLT or latn script position vowel signs and the virama
+- Attach marks to the last component of encoded ligatures such as U+FEFB lam-alef and U+FDF2 Allah, taking the component count from the ligature's anchor table like HarfBuzz, instead of from its code points.
 
 ### [3.1.1] - 15-12-2026
 
