@@ -52,6 +52,8 @@ fonts are included in the subfolders for each family, along with the font files 
 
 `reverse-chain-backtrack.ttf` is a synthetic fixture made with fontTools. Its calt feature substitutes c after a b with a reverse chaining substitution, whose backtrack lists b before a.
 
+`kern-skipped-glyphs.ttf` is a synthetic fixture made with fontTools. Its kern table kerns A V by -100, and it has a combining acute and a zero width non-joiner to put between them.
+
 `kern-format3-range.ttf` is a synthetic fixture made with fontTools. Its Apple kern table has a format 0 subtable that kerns A V by -100, and a format 3 subtable for glyphs 0 and 1 only, so V is past its glyphs.
 
 `thai-pua.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Like legacy Thai fonts, it has no GSUB table, and maps the Windows private-use code points U+F70A and U+F713 to MAI EK shifted down and left, and U+F70F to YO YING without its descender. It has no GDEF table either. Its `kern` feature gives it a GPOS table with the Thai script.

@@ -1,4 +1,4 @@
-import { binarySearch } from '../utils';
+import { binarySearch, isDefaultIgnorable } from '../utils';
 
 export default class KernProcessor {
   constructor(font) {
@@ -6,10 +6,19 @@ export default class KernProcessor {
   }
 
   process(glyphs, positions) {
-    for (let glyphIndex = 0; glyphIndex < glyphs.length - 1; glyphIndex++) {
-      let left = glyphs[glyphIndex].id;
-      let right = glyphs[glyphIndex + 1].id;
-      positions[glyphIndex].xAdvance += this.getKerning(left, right);
+    let leftIndex = -1;
+    for (let i = 0; i < glyphs.length; i++) {
+      // Like HarfBuzz, kern across marks and default ignorables:
+      let glyph = glyphs[i];
+      if (!glyph.isMark && !isDefaultIgnorable(glyph.codePoints[0])) {
+        if (leftIndex >= 0) {
+          positions[leftIndex].xAdvance += this.getKerning(
+            glyphs[leftIndex].id,
+            glyph.id,
+          );
+        }
+        leftIndex = i;
+      }
     }
   }
 

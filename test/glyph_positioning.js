@@ -179,6 +179,17 @@ describe('glyph positioning', function () {
         [500, 600],
       );
     });
+
+    it('should apply the kern table across marks and default ignorables', function () {
+      // kern-skipped-glyphs.ttf kerns A V by -100 in its kern table:
+      let kernFont = fontkit.openSync(
+        new URL('data/kern-skipped-glyphs.ttf', import.meta.url),
+      );
+      for (let text of ['A\u200cV', 'A\u0301V', 'A\u200c\u0301V']) {
+        let advances = kernFont.layout(text).positions.map((p) => p.xAdvance);
+        assert.deepEqual([advances[0], advances.at(-1)], [500, 600]);
+      }
+    });
   });
 
   describe('fallback mark positioning', function () {

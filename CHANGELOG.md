@@ -33,6 +33,8 @@
 - Keep variation selectors that are not part of a variation sequence of the font as glyphs of their own, which layout hides like other default ignorables, as HarfBuzz does, instead of dropping them.
 - Take the colors of COLR layers from palette 0 wherever its color records start in the CPAL table, instead of from the first records.
 - Return `null` as the color of COLR layers drawn in the foreground color, palette index 0xFFFF, which was `undefined` and made `render()` throw. `render()` draws them in the context's fill color, and leaves that color as it was.
+- Return the control box of WOFF2 glyphs as `cbox`, with their off-curve points, instead of their bounding box.
+- Apply the kern table across marks and default ignorables like HarfBuzz
 
 ### [3.1.1] - 15-12-2026
 
