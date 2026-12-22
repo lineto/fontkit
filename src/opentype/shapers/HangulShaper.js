@@ -332,7 +332,14 @@ function insertDottedCircle(glyphs, i, font) {
   let code = glyphs[i].codePoint;
 
   if (font.hasGlyphForCodePoint(DOTTED_CIRCLE)) {
-    let dottedCircle = getGlyph(font, DOTTED_CIRCLE, glyph.features);
+    // It isn't in the text, so it represents none:
+    let dottedCircle = new GlyphInfo(
+      font,
+      font.glyphForCodePoint(DOTTED_CIRCLE).id,
+      [],
+      glyph.features,
+      DOTTED_CIRCLE,
+    );
 
     // If the tone mark is zero width, insert the dotted circle before, otherwise after
     let idx = font.glyphForCodePoint(code).advanceWidth === 0 ? i : i + 1;

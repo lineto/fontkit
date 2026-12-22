@@ -307,7 +307,8 @@ function initialReordering(font, glyphs, plan) {
     }
 
     if (syllableType === 'broken_cluster' && dottedCircle) {
-      let g = new GlyphInfo(font, dottedCircle, [0x25cc]);
+      // It isn't in the text, so it represents none:
+      let g = new GlyphInfo(font, dottedCircle, [], undefined, 0x25cc);
       g.shaperInfo = new IndicInfo(
         1 << indicCategory(g),
         indicPosition(g),

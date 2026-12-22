@@ -255,7 +255,8 @@ function reorder(font, glyphs) {
 
     // Insert a dotted circle glyph in broken clusters.
     if (type === 'broken_cluster' && dottedCircle) {
-      let g = new GlyphInfo(font, dottedCircle, [0x25cc]);
+      // It isn't in the text, so it represents none:
+      let g = new GlyphInfo(font, dottedCircle, [], undefined, 0x25cc);
       g.shaperInfo = new USEInfo('GB', info.syllableType, info.syllable);
 
       // Insert after possible Repha.

@@ -668,6 +668,27 @@ describe('shaping', function () {
     });
   });
 
+  describe('code points of inserted dotted circles', function () {
+    // An inserted dotted circle isn't in the text, so it represents none.
+    for (let [shaper, file, text] of [
+      ['Indic', 'NotoSans/NotoSansDevanagari-Regular.ttf', 'ुक'],
+      ['Universal', 'NotoSans/NotoSansBalinese-Regular.ttf', 'ᬸᬓ'],
+      ['Myanmar', 'NotoSans/NotoSansMyanmar-Regular.ttf', 'ုက'],
+      ['Hangul', 'NotoSansCJK/NotoSansCJKkr-Regular.otf', '\u302e\uac00'],
+    ]) {
+      it(`keeps the text in the ${shaper} shaper`, function () {
+        let font = fontkit.openSync(new URL('data/' + file, import.meta.url));
+        let { glyphs } = font.layout(text);
+        let circle = font.glyphForCodePoint(0x25cc).id;
+        assert.deepEqual(glyphs.find((g) => g.id === circle).codePoints, []);
+        assert.equal(
+          String.fromCodePoint(...glyphs.flatMap((g) => g.codePoints)),
+          text,
+        );
+      });
+    }
+  });
+
   describe('hebrew shaper', function () {
     // Plain consonants — sanity check that the Hebrew shaper routes
     // through DefaultShaper without disturbing basic consonant runs.

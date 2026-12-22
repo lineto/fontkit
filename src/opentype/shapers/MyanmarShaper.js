@@ -273,12 +273,14 @@ function insertDottedCircles(font, glyphs, dottedCircleId) {
     const insertAt = start;
 
     const syllable = glyphs[start].shaperInfo.syllable;
-    // Like HarfBuzz, give it the features of the glyph it precedes
+    // Like HarfBuzz, give it the features of the glyph it precedes. It isn't
+    // in the text, so it represents none:
     const g = new GlyphInfo(
       font,
       dottedCircleId,
-      [0x25cc],
+      [],
       glyphs[start].features,
+      0x25cc,
     );
     g.shaperInfo = new MyanmarInfo(
       CATEGORIES.DOTTEDCIRCLE,
