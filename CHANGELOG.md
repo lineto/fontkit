@@ -41,6 +41,8 @@
 - Report no code points for dotted circles inserted into broken syllables, so mapping glyphs back to text no longer adds U+25CC.
 - Normalize lone letters in Indic, USE and Myanmar runs like HarfBuzz, so U+095F य़ shapes the same as U+092F U+093C, keep Bengali U+09DC and U+09DD whole before a sign, and compose U+09DF.
 - Insert a dotted circle into vowel sequences that look like another vowel, such as आ followed by े, in the Indic and Universal shapers like HarfBuzz. The sequences come from Microsoft's IndicShapingInvalidCluster.txt (MIT).
+- Fix a stack overflow in `bbox` and `render` for glyphs of COLR fonts that have no color record, a crash for COLR version 1 fonts that have only paint records, which now fall back to their outlines, and a crash when subsetting COLR fonts.
+- Return a glyph with metrics and an empty path in fonts without outlines, such as bitmap-only emoji fonts, instead of crashing in `layout`.
 
 ### [3.1.1] - 15-12-2026
 
