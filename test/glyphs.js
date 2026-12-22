@@ -365,6 +365,59 @@ describe('glyphs', function () {
     });
   });
 
+  describe('COLR glyphs with palettes', function () {
+    it('should get the colors of palette 0, and null for the foreground', function () {
+      let font = fontkit.openSync(
+        new URL('data/colr-palettes.ttf', import.meta.url),
+      );
+      let glyph = font.glyphForCodePoint(0x61);
+      assert.deepStrictEqual(
+        glyph.layers.map(({ color }) => color),
+        [
+          { red: 255, green: 0, blue: 0, alpha: 255 },
+          { red: 0, green: 255, blue: 0, alpha: 255 },
+          null,
+        ],
+      );
+    });
+
+    it('should render foreground layers in the fill color of the context', function () {
+      let font = fontkit.openSync(
+        new URL('data/colr-palettes.ttf', import.meta.url),
+      );
+      // fontkit has no graphics context of its own, so record the calls of
+      // one, in the API of PDFKit's documents:
+      let calls = [];
+      let record = (name) => (value) =>
+        calls.push(value ? [name, value] : name);
+      let ctx = {
+        save: record('save'),
+        restore: record('restore'),
+        fillColor: record('fillColor'),
+        fill: record('fill'),
+        scale() {},
+        moveTo() {},
+        lineTo() {},
+        closePath() {},
+      };
+      font.glyphForCodePoint(0x61).render(ctx, 1000);
+      let layer = ['save', 'fill', 'restore'];
+      assert.deepEqual(calls, [
+        'save',
+        ['fillColor', [255, 0, 0]],
+        ...layer,
+        'restore',
+        'save',
+        ['fillColor', [0, 255, 0]],
+        ...layer,
+        'restore',
+        'save',
+        ...layer,
+        'restore',
+      ]);
+    });
+  });
+
   describe('COLR glyphs', function () {
     let font = fontkit.openSync(
       new URL('data/ss-emoji/ss-emoji-microsoft.ttf', import.meta.url),

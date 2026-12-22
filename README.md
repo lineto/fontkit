@@ -273,7 +273,7 @@ For SBIX glyphs, which are bitmap based, this returns an object containing some 
 
 #### `glyph.layers`
 
-For COLR glyphs, which are vector based, this returns an array of objects representing the glyphs and colors for each layer in render order.
+For COLR glyphs, which are vector based, this returns an array of objects representing the glyphs and colors for each layer in render order. The color of a layer is `null` when the font draws it in the foreground color, the color of the text.
 
 ## Path objects
 

@@ -31,6 +31,8 @@
 - Read HVAR and VVAR delta-set index maps in format 1, whose 32-bit map count crashed reading the advances of variable fonts that use them.
 - Read the language tags of version 1 name tables from their strings, so names in those languages are found under their tags, such as `de-CH`.
 - Keep variation selectors that are not part of a variation sequence of the font as glyphs of their own, which layout hides like other default ignorables, as HarfBuzz does, instead of dropping them.
+- Take the colors of COLR layers from palette 0 wherever its color records start in the CPAL table, instead of from the first records.
+- Return `null` as the color of COLR layers drawn in the foreground color, palette index 0xFFFF, which was `undefined` and made `render()` throw. `render()` draws them in the context's fill color, and leaves that color as it was.
 
 ### [3.1.1] - 15-12-2026
 

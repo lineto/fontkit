@@ -277,11 +277,12 @@ export interface Glyph {
 
   /**
    * For COLR glyphs, an array of objects containing the glyph and color for each layer.
-   * Each layer has a `glyph` property with the glyph object and a `color` property with RGBA values.
+   * Each layer has a `glyph` property with the glyph object and a `color` property with RGBA values,
+   * or null for layers drawn in the foreground color, the color of the text.
    */
   layers?: Array<{
     glyph: Glyph;
-    color: { red: number; green: number; blue: number; alpha: number };
+    color: { red: number; green: number; blue: number; alpha: number } | null;
   }>;
 
   /**

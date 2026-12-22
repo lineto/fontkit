@@ -65,3 +65,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `hvar-index-map.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has a weight axis from 400 to 700, and its HVAR table maps its advance widths with a DeltaSetIndexMap in format 1, with a 32-bit map count. At wght 700, its glyph a widens from 500 to 600, and its glyph b to 700.
 
 `name-format1.ttf` is a synthetic fixture made with fontTools' FontBuilder, with a version 1 name table packed by hand, since fontTools only writes version 0. Besides its English names, it has a family name, Namensformat Eins, whose language is the tag de-CH.
+
+`colr-palettes.ttf` is a synthetic fixture made with fontTools' FontBuilder, with a CPAL table packed by hand. Its U+0061 is a COLRv0 glyph with three layers, which use the colors 0 and 1 of the palette and the foreground color, index 0xFFFF. It has two palettes: palette 0 is red and green, palette 1 blue and white, and the color records of palette 1 come first, so palette 0 starts at record 2.

@@ -75,7 +75,12 @@ export default class COLRGlyph extends Glyph {
       i++
     ) {
       var rec = colr.layerRecords[i];
-      var color = cpal.colorRecords[rec.paletteIndex];
+      // Use the default palette, palette 0, wherever its colors start.
+      // Index 0xFFFF stands for the foreground color, which is the client's:
+      var color =
+        rec.paletteIndex === 0xffff
+          ? null
+          : cpal.colorRecords[cpal.colorRecordIndices[0] + rec.paletteIndex];
       var g = this._font._getBaseGlyph(rec.gid);
       layers.push(new COLRLayer(g, color));
     }
@@ -84,12 +89,18 @@ export default class COLRGlyph extends Glyph {
   }
 
   render(ctx, size) {
+    // Draw each layer in its own state, so foreground layers keep the
+    // context's fill color:
     for (let { glyph, color } of this.layers) {
-      ctx.fillColor(
-        [color.red, color.green, color.blue],
-        (color.alpha / 255) * 100,
-      );
+      ctx.save();
+      if (color) {
+        ctx.fillColor(
+          [color.red, color.green, color.blue],
+          (color.alpha / 255) * 100,
+        );
+      }
       glyph.render(ctx, size);
+      ctx.restore();
     }
 
     return;
