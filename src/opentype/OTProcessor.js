@@ -222,7 +222,8 @@ export default class OTProcessor {
       let isPerSyllable = this.perSyllableFeatures?.has(feature);
 
       let direction = this.isReverseLookup(lookup) ? -1 : 1;
-      let startIndex = direction === -1 ? glyphs.length - 1 : 0;
+      // Start before the first glyph, so moving onto it skips ignored glyphs:
+      let startIndex = direction === -1 ? glyphs.length : -1;
 
       this.glyphIterator.reset(
         lookup.flags,
@@ -230,10 +231,8 @@ export default class OTProcessor {
         this.getMarkFilteringSet(lookup),
       );
 
-      while (
-        this.glyphIterator.index >= 0 &&
-        this.glyphIterator.index < glyphs.length
-      ) {
+      // Apply lookups to default ignorables too, which only matching skips:
+      while (this.glyphIterator.move(direction, () => true)) {
         let glyph = this.glyphIterator.cur;
         if (feature in glyph.features) {
           this.glyphIterator.syllable = isPerSyllable
@@ -244,9 +243,9 @@ export default class OTProcessor {
               break;
             }
           }
+          // Move on to the next glyph in any syllable:
+          this.glyphIterator.syllable = null;
         }
-        // Apply lookups to default ignorables too, which only matching skips:
-        this.glyphIterator.move(direction, () => true);
       }
     }
   }

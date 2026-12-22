@@ -155,6 +155,24 @@ describe('shaping', function () {
       'ii',
       '9+500|12+0|11+500|9+500|12+0|11+500',
     );
+
+    // lookup-start-ignore.ttf was built with fontTools from this feature file:
+    //
+    //   feature ccmp {
+    //     lookupflag IgnoreBaseGlyphs;
+    //     sub a by a.bad;
+    //     sub b by b.bad;
+    //   } ccmp;
+    //
+    //   table GDEF {
+    //     GlyphClassDef [a b a.bad b.bad], [], [], [];
+    //   } GDEF;
+    test(
+      'should not apply a lookup to an ignored first glyph',
+      'lookup-start-ignore.ttf',
+      'ab',
+      '1+500|2+500',
+    );
   });
 
   describe('default ignorables', function () {
