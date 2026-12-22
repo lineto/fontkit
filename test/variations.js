@@ -440,6 +440,16 @@ describe('variations', function () {
       }
     });
 
+    it('rounds an exact half from the item variation store', function () {
+      // At wght 850, the anchor that Mada attaches the kasra to moves by -16.5,
+      // from -50 to -66.5. HarfBuzz's offset:
+      let { positions } = fontkit
+        .openSync(new URL('data/Mada/Mada-VF.ttf', import.meta.url))
+        .getVariation({ wght: 850 })
+        .layout('\u0627\u0650');
+      assert.equal(positions[0].yOffset, -66);
+    });
+
     it('applies a region in full at its peak', function () {
       // at wght 800 the other two points of f move by 10 in a region from
       // wght 600 to 800 that peaks at 800

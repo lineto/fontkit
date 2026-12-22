@@ -24,6 +24,7 @@
 - Move the attached glyph of a left-to-right cursive attachment up or down like HarfBuzz, instead of the glyph it attaches to
 - Ignore hinting device tables in variable fonts, whose sizes were read as an index into the variation store
 - Round mark and cursive offsets once at variable instances like HarfBuzz, instead of rounding each anchor
+- Compute the region scalars of variation stores exactly, so exact halves such as -16.5 round like in HarfBuzz
 
 ### [3.1.1] - 15-12-2026
 

@@ -488,12 +488,12 @@ export default class GlyphVariationProcessor {
             axisScalar = 1;
           } else if (normalizedCoords[j] < axis.peakCoord) {
             axisScalar =
-              (normalizedCoords[j] - axis.startCoord + Number.EPSILON) /
-              (axis.peakCoord - axis.startCoord + Number.EPSILON);
+              (normalizedCoords[j] - axis.startCoord) /
+              (axis.peakCoord - axis.startCoord);
           } else {
             axisScalar =
-              (axis.endCoord - normalizedCoords[j] + Number.EPSILON) /
-              (axis.endCoord - axis.peakCoord + Number.EPSILON);
+              (axis.endCoord - normalizedCoords[j]) /
+              (axis.endCoord - axis.peakCoord);
           }
         }
 
