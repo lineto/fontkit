@@ -37,6 +37,7 @@
 - Apply the kern table across marks and default ignorables like HarfBuzz
 - Apply the dist feature in every horizontal script like HarfBuzz, not just in the Indic and Universal shapers, so fonts that shape Devanagari without Indic GSUB features, such as Circular20 Devanagari, get their spacing.
 - Allow any number of consonants, matras and accents in an Indic syllable like HarfBuzz, so longer ones no longer break into two with a dotted circle.
+- Treat each character outside an Indic or USE syllable as a cluster of its own like HarfBuzz, so ccmp no longer joins two of them.
 
 ### [3.1.1] - 15-12-2026
 

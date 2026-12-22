@@ -176,11 +176,9 @@ function setupSyllables(font, glyphs) {
   let syllable = 0;
   let last = 0;
   for (let [start, end, tags] of stateMachine.match(glyphs.map(useCategory))) {
-    if (start > last) {
-      ++syllable;
-      for (let i = last; i < start; i++) {
-        glyphs[i].shaperInfo = new USEInfo('O', 'non_cluster', syllable);
-      }
+    // Like HarfBuzz, any glyph outside a syllable is a cluster of its own
+    for (let i = last; i < start; i++) {
+      glyphs[i].shaperInfo = new USEInfo('O', 'non_cluster', ++syllable);
     }
 
     ++syllable;
@@ -204,11 +202,8 @@ function setupSyllables(font, glyphs) {
     last = end + 1;
   }
 
-  if (last < glyphs.length) {
-    ++syllable;
-    for (let i = last; i < glyphs.length; i++) {
-      glyphs[i].shaperInfo = new USEInfo('O', 'non_cluster', syllable);
-    }
+  for (let i = last; i < glyphs.length; i++) {
+    glyphs[i].shaperInfo = new USEInfo('O', 'non_cluster', ++syllable);
   }
 }
 

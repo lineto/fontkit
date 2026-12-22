@@ -1961,6 +1961,17 @@ describe('shaping', function () {
         );
       });
 
+      describe('glyphs outside syllables', function () {
+        // HarfBuzz's output: each of them is a cluster of its own, so ccmp
+        // can't join the two accents.
+        test(
+          'should not match ccmp across accents that are not Indic',
+          'cluster-ccmp.ttf',
+          'क\u0302\u0303',
+          '2+500|3+0|4+0',
+        );
+      });
+
       describe('long syllables', function () {
         // HarfBuzz's output: any number of matras belong to one syllable.
         test(
