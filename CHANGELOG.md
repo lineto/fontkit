@@ -19,6 +19,7 @@
 - Only treat non-spacing marks as marks in fonts without GDEF glyph classes, and never default ignorables such as the combining grapheme joiner, like HarfBuzz, so enclosing and spacing marks keep their advances.
 - Compose canonical equivalents and form automatic fractions in Indic and USE runs too, like HarfBuzz, so `o` followed by U+0301 in a Devanagari run uses the font's `oacute`.
 - Attach marks to their base or ligature across default ignorables such as a zero width non-joiner, like HarfBuzz
+- Leave the width of hidden default ignorables out of the offsets of the marks that follow them, like HarfBuzz
 - Match the basic and presentation features of the Indic, Khmer, Myanmar and Universal shapers only within a syllable, like HarfBuzz, so their contexts no longer reach into the next syllable, as in क्षत्रिय, which got the wrong i-matra in Circular Devanagari
 - Place composite glyph components by their matched points when ARGS_ARE_XY_VALUES isn't set, and scale their offsets only with SCALED_COMPONENT_OFFSET, like HarfBuzz and FreeType.
 - Move the attached glyph of a left-to-right cursive attachment up or down like HarfBuzz, instead of the glyph it attaches to

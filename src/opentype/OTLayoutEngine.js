@@ -121,7 +121,7 @@ export default class OTLayoutEngine {
 
   position(glyphRun) {
     if (this.shaper.zeroMarkWidths === 'BEFORE_GPOS') {
-      this.zeroMarkAdvances(glyphRun.positions);
+      this.zeroAdvances(glyphRun.positions, (glyph) => glyph.isMark);
     }
 
     if (this.GPOSProcessor) {
@@ -133,11 +133,13 @@ export default class OTLayoutEngine {
     }
 
     if (this.shaper.zeroMarkWidths === 'AFTER_GPOS') {
-      this.zeroMarkAdvances(glyphRun.positions);
+      this.zeroAdvances(glyphRun.positions, (glyph) => glyph.isMark);
     }
 
     // Like HarfBuzz, resolve attachments once all advances are final, so they
-    // don't count the advances of marks zeroed after GPOS:
+    // don't count the advances of marks zeroed after GPOS, or of default
+    // ignorables, which are hidden:
+    this.zeroAdvances(glyphRun.positions, (glyph) => glyph.isDefaultIgnorable);
     if (this.GPOSProcessor) {
       this.GPOSProcessor.fixAttachments(this.glyphInfos, glyphRun.positions);
     }
@@ -152,9 +154,9 @@ export default class OTLayoutEngine {
     return this.GPOSProcessor && this.GPOSProcessor.features;
   }
 
-  zeroMarkAdvances(positions) {
+  zeroAdvances(positions, isZeroed) {
     for (let i = 0; i < this.glyphInfos.length; i++) {
-      if (this.glyphInfos[i].isMark) {
+      if (isZeroed(this.glyphInfos[i])) {
         positions[i].xAdvance = 0;
         positions[i].yAdvance = 0;
       }

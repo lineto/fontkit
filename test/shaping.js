@@ -408,6 +408,13 @@ describe('shaping', function () {
       '2+500|6@-300,300+0|1+0',
     );
 
+    test(
+      'should not move a mark by the width of a hidden default ignorable',
+      'grapheme-joiner.ttf',
+      'a\u0301\u034f\u0323',
+      '2+500|3@-300,300+0|1+0|4@-300,300+0',
+    );
+
     it('should keep a combining grapheme joiner that blocks mark reordering', function () {
       let font = fontkit.openSync(
         new URL('data/grapheme-joiner.ttf', import.meta.url),
