@@ -158,6 +158,17 @@ describe('shaping', function () {
 
     // required-feature.ttf was built with fontTools from this feature file,
 
+    // reverse-chain-backtrack.ttf was built with fontTools from this feature
+    // file:
+    //
+    //   feature calt { rsub a b c' by c.alt; } calt;
+    test(
+      'should match the backtrack of a reverse chaining substitution in order',
+      'reverse-chain-backtrack.ttf',
+      'abc',
+      '1+500|2+500|4+500',
+    );
+
     // nested-lookup-length.ttf was built with fontTools from this feature file:
     //
     //   lookup LIGATURE { sub a b by ab; } LIGATURE;

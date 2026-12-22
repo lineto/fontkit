@@ -284,7 +284,7 @@ export default class GSUBProcessor extends OTProcessor {
         if (
           this.coverageSequenceMatches(
             -table.backtrackGlyphCount,
-            table.backtrackCoverage,
+            [...table.backtrackCoverage].reverse(),
             true,
           ) &&
           this.coverageSequenceMatches(1, table.lookaheadCoverage, true)
