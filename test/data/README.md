@@ -31,3 +31,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `composition.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Next to Devanagari and Balinese letters, it maps `o`, U+0301 and the precomposed `oacute`, and its `numr` and `dnom` features replace the Devanagari digits one and two.
 
 `per-syllable.ttf` is a synthetic Devanagari fixture made with fontTools' FontBuilder from rectangular glyphs. Its `pres` feature replaces the i-matra by `iMatra.alt` before ka and ya, and its `calt` feature replaces ya by `ya.alt` before ka. In कियक, HarfBuzz applies only the `calt` rule: like the other basic and presentation features of the Indic shapers, `pres` matches only within a syllable, and ya starts the next one.
+
+`composite-offsets.ttf` is a synthetic fixture made with fontTools' FontBuilder. Its glyph for `c` places a 100 × 100 square scaled by 1.5 with an offset of 100 and `SCALED_COMPONENT_OFFSET`. Its glyph for `d` matches point 0 of a 50 × 50 square to point 2 of that square, with `ARGS_ARE_XY_VALUES` unset.
