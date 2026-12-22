@@ -37,3 +37,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `lookup-start-ignore.ttf` is a synthetic fixture made with fontTools. Its ccmp lookup ignores base glyphs and substitutes the base glyphs a and b, so it must not apply to either.
 
 `shared-lookup.ttf` is a synthetic fixture made with fontTools. Its locl and ccmp features list the same lookup, which substitutes a by b and b by c, so it must apply only once.
+
+`required-feature.ttf` is a synthetic fixture made with fontTools. Its languages list no features, only the required feature RQD_, which substitutes a by b, so it applies to all glyphs even when disabled.

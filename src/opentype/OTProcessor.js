@@ -118,8 +118,16 @@ export default class OTProcessor {
     // Build a feature lookup table
     if (changed) {
       this.features = {};
+      this.requiredFeatureTag = null;
       if (this.language) {
-        for (let featureIndex of this.language.featureIndexes) {
+        let { featureIndexes, reqFeatureIndex } = this.language;
+        // 0xffff means that the language has no required feature:
+        if (reqFeatureIndex !== 0xffff) {
+          this.requiredFeatureTag = this.table.featureList[reqFeatureIndex].tag;
+          featureIndexes = [...featureIndexes, reqFeatureIndex];
+        }
+
+        for (let featureIndex of featureIndexes) {
           let record = this.table.featureList[featureIndex];
           let substituteFeature =
             this.substituteFeatureForVariations(featureIndex);

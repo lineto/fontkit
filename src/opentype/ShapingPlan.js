@@ -10,10 +10,11 @@ import * as Script from '../layout/Script';
  * @private
  */
 export default class ShapingPlan {
-  constructor(font, script, direction) {
+  constructor(font, script, direction, requiredFeatures = []) {
     this.font = font;
     this.script = script;
     this.direction = direction;
+    this.requiredFeatures = requiredFeatures;
     this.stages = [];
     this.globalFeatures = {};
     this.allFeatures = {};
@@ -25,12 +26,11 @@ export default class ShapingPlan {
   }
 
   /**
-   * Adds the given features to the last stage.
+   * Adds the given features to the given stage, by default the last one.
    * Features that have already been added keep their stage, but become
    * global if added globally, e.g. by user overrides.
    */
-  _addFeatures(features, global) {
-    let stageIndex = this.stages.length - 1;
+  _addFeatures(features, global, stageIndex = this.stages.length - 1) {
     let stage = this.stages[stageIndex];
     for (let feature of features) {
       if (this.allFeatures[feature] == null) {
@@ -94,6 +94,10 @@ export default class ShapingPlan {
         }
       }
     }
+
+    // Like HarfBuzz, apply the required features to all glyphs whatever the
+    // user's features, in their own stage or else in the first one:
+    this._addFeatures(this.requiredFeatures, true, 0);
   }
 
   /**

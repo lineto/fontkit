@@ -156,6 +156,29 @@ describe('shaping', function () {
       '9+500|12+0|11+500|9+500|12+0|11+500',
     );
 
+    // required-feature.ttf was built with fontTools from this feature file,
+    // with RQD_ moved from the feature indexes of its languages to their
+    // required feature index:
+    //
+    //   feature RQD_ { sub a by b; } RQD_;
+    test(
+      'should apply the required feature of a language',
+      'required-feature.ttf',
+      'a',
+      '2+600',
+    );
+
+    it('should apply the required feature of a language when disabled', function () {
+      let font = fontkit.openSync(
+        new URL('data/required-feature.ttf', import.meta.url),
+      );
+      let { glyphs } = font.layout('a', { RQD_: false });
+      assert.deepEqual(
+        glyphs.map((glyph) => glyph.id),
+        [2],
+      );
+    });
+
     // shared-lookup.ttf was built with fontTools from this feature file:
     //
     //   lookup STEP {

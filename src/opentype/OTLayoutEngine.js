@@ -76,7 +76,15 @@ export default class OTLayoutEngine {
     // PUA fallback for fonts without Thai GSUB) still applies.
     let shaperScript = script || glyphRun.script;
     this.shaper = Shapers.choose(shaperScript);
-    this.plan = new ShapingPlan(this.font, shaperScript, glyphRun.direction);
+    let requiredFeatures = [this.GSUBProcessor, this.GPOSProcessor]
+      .map((processor) => processor?.requiredFeatureTag)
+      .filter(Boolean);
+    this.plan = new ShapingPlan(
+      this.font,
+      shaperScript,
+      glyphRun.direction,
+      requiredFeatures,
+    );
     this.shaper.plan(this.plan, this.glyphInfos, glyphRun.features);
     if (this.GSUBProcessor) {
       this.GSUBProcessor.perSyllableFeatures = this.shaper.perSyllableFeatures;
