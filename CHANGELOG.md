@@ -15,6 +15,7 @@
 - Apply the abvm and blwm features in the default shaper like HarfBuzz, so fonts that list their Devanagari or other Indic mark positioning only under the DFLT or latn script position vowel signs and the virama
 - Attach marks to the last component of encoded ligatures such as U+FEFB lam-alef and U+FDF2 Allah, taking the component count from the ligature's anchor table like HarfBuzz, instead of from its code points.
 - Only form automatic fractions around a fraction slash with digits on both sides, like HarfBuzz, so a lone digit next to it, as in `1⁄` or `a⁄2`, no longer turns into a numerator or denominator.
+- Keep the code points of hidden default ignorables, such as a soft hyphen, on the space glyph that replaces them, so mapping glyphs back to text no longer turns them into U+0020.
 
 ### [3.1.1] - 15-12-2026
 
