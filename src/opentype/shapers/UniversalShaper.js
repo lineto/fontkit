@@ -2,6 +2,7 @@ import { DefaultShaper } from './DefaultShaper';
 import { StateMachine } from 'dfa';
 import { UnicodeTrie } from 'unicode-trie';
 import GlyphInfo from '../GlyphInfo';
+import { insertVowelCircles } from './vowel-constraints';
 import useData from './generated/use.js';
 import useTrieBase64 from './generated/use.trie.base64.js';
 
@@ -141,6 +142,7 @@ export class UniversalShaper extends DefaultShaper {
   }
 
   static assignFeatures(plan, glyphs) {
+    insertVowelCircles(plan.font, glyphs);
     super.assignFeatures(plan, glyphs);
 
     // Decompose split vowels, like split matras in the Indic shaper

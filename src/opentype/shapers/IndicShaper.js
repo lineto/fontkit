@@ -4,6 +4,7 @@ import { UnicodeTrie } from 'unicode-trie';
 import { getCategory } from 'unicode-properties';
 import * as Script from '../../layout/Script';
 import GlyphInfo from '../GlyphInfo';
+import { insertVowelCircles } from './vowel-constraints';
 import indicMachine from './generated/indic.js';
 import indicTrieBase64 from './generated/indic.trie.base64.js';
 import useData from './generated/use.js';
@@ -167,6 +168,7 @@ export class IndicShaper extends DefaultShaper {
   }
 
   static assignFeatures(plan, glyphs) {
+    insertVowelCircles(plan.font, glyphs);
     super.assignFeatures(plan, glyphs);
 
     // Decompose split matras. The last part stays in place and represents

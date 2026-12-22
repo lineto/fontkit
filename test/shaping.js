@@ -4083,6 +4083,65 @@ describe('shaping', function () {
     });
   });
 
+  describe('vowel sequences that look like another vowel', function () {
+    // HarfBuzz's output, with a dotted circle between the two:
+    test(
+      'should separate a vowel from a sign that makes it look like another',
+      'NotoSans/NotoSansDevanagari-Regular.ttf',
+      '\u0906\u0947',
+      '10+2095|135+1044|75+0',
+    );
+
+    test(
+      'should separate the last letter of a longer sequence',
+      'NotoSans/NotoSansDevanagari-Regular.ttf',
+      '\u0930\u094d\u0907',
+      '135+1044|181+0|11+970',
+    );
+
+    test(
+      'should look past default ignorables',
+      'NotoSans/NotoSansDevanagari-Regular.ttf',
+      '\u0906\u200d\u0947',
+      '10+2095|3+0|135+1044|75+0',
+    );
+
+    test(
+      'should separate a length mark',
+      'NotoSans/NotoSansTelugu-Regular.ttf',
+      '\u0c12\u0c55',
+      '18+1497|100+1184|71+0',
+    );
+
+    test(
+      'should keep vowels and signs that belong together',
+      'NotoSans/NotoSansDevanagari-Regular.ttf',
+      '\u0915\u0947',
+      '25+1561|75@-454,0+0',
+    );
+
+    test(
+      'should separate vowels in the Universal shaper',
+      'NotoSans/NotoSansTirhuta-Regular.ttf',
+      '\u{11481}\u{114b0}',
+      '11+732|7+594|58+266',
+    );
+
+    it('should leave the dotted circle out of the text', function () {
+      let font = fontkit.openSync(
+        new URL(
+          'data/NotoSans/NotoSansDevanagari-Regular.ttf',
+          import.meta.url,
+        ),
+      );
+      let { glyphs } = font.layout('\u0906\u0947');
+      assert.deepEqual(
+        glyphs.map((g) => g.codePoints),
+        [[0x906], [], [0x947]],
+      );
+    });
+  });
+
   describe('glyph classes synthesized without GDEF', function () {
     // Like HarfBuzz, only non-spacing marks that aren't default ignorable are
     // marks, so the others keep their advances:
