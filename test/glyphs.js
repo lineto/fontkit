@@ -233,6 +233,28 @@ describe('glyphs', function () {
       let glyph = font.getGlyph(5);
       return assert.equal(glyph.name, 'D');
     });
+
+    it('should draw accented glyphs from endchar arguments', function () {
+      let font = fontkit.openSync(
+        new URL('data/cff-seac.otf', import.meta.url),
+      );
+      // Agrave has a width before its arguments, Aacute has none:
+      let agrave = font.glyphForCodePoint(0xc0);
+      assert.equal(
+        agrave.path.toSVG(),
+        'M0 0L500 0L500 600L0 600ZM100 650L250 650L250 750L100 750Z',
+      );
+      let aacute = font.glyphForCodePoint(0xc1);
+      assert.deepEqual(
+        [
+          aacute.bbox.minX,
+          aacute.bbox.minY,
+          aacute.bbox.maxX,
+          aacute.bbox.maxY,
+        ],
+        [0, 0, 500, 850],
+      );
+    });
   });
 
   describe('CFF glyphs (CID font)', function () {

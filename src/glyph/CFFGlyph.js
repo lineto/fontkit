@@ -1,5 +1,6 @@
 import Glyph from './Glyph';
 import Path from './Path';
+import { StandardEncoding } from '../cff/CFFEncodings';
 
 /**
  * Represents an OpenType PostScript glyph, in the Compact Font Format.
@@ -25,7 +26,7 @@ export default class CFFGlyph extends Glyph {
     }
   }
 
-  _getPath() {
+  _getPath(isComponent) {
     let cff = this._font.CFF2 || this._font['CFF '];
     let { stream } = cff;
     let str = cff.topDict.CharStrings[this.id];
@@ -43,6 +44,7 @@ export default class CFFGlyph extends Glyph {
     let usedGsubrs;
     let usedSubrs;
     let open = false;
+    let seac = null;
 
     this._usedGsubrs = usedGsubrs = {};
     this._usedSubrs = usedSubrs = {};
@@ -174,13 +176,19 @@ export default class CFFGlyph extends Glyph {
                 break;
               }
 
-              if (stack.length > 0) {
+              if (stack.length % 2 !== 0) {
                 checkWidth();
               }
 
               if (open) {
                 path.closePath();
                 open = false;
+              }
+
+              // With four arguments, endchar draws an accented glyph, as
+              // seac did in Type 1 charstrings: adx ady bchar achar.
+              if (stack.length === 4) {
+                seac = stack.slice();
               }
               break;
 
@@ -596,6 +604,27 @@ export default class CFFGlyph extends Glyph {
 
     if (open) {
       path.closePath();
+    }
+
+    // Like HarfBuzz, draw no accented glyphs inside accented glyphs.
+    if (seac && !isComponent) {
+      let [adx, ady, baseCode, accentCode] = seac;
+      let addComponent = (code, dx, dy) => {
+        let name = StandardEncoding[code];
+        for (let gid = 0; gid < cff.topDict.CharStrings.length; gid++) {
+          if (cff.getGlyphName(gid) === name) {
+            let glyph = this._font._getBaseGlyph(gid);
+            let { commands } = glyph._getPath(true).translate(dx, dy);
+            for (let { command, args } of commands) {
+              path[command](...args);
+            }
+            break;
+          }
+        }
+      };
+
+      addComponent(baseCode, 0, 0);
+      addComponent(accentCode, adx, ady);
     }
 
     return path;

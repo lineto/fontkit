@@ -59,3 +59,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `thai-no-gpos.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has a GSUB table with a Thai script, but no GPOS table. Its mai ek (U+0E48) is drawn to the left of the origin, with no anchors.
 
 `arabic-stages.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its lam and alef form the ligature `lam_alef` through init, fina and rlig, which calt turns into `lam_alef.alt` and mset into `lam_alef.mset`. Its lookups come in the reverse order of these features, so each needs the stage of its own. `arabic-stages-rclt.ttf` is the same font with an rclt feature, which keeps calt in the last stage, together with mset.
+
+`cff-seac.otf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its Agrave and Aacute are accented glyphs that endchar draws from A and grave or acute, as seac did in Type 1 charstrings: Agrave with a width before the arguments and its accent offset by (100, 0), Aacute without a width and its accent offset by (300, 50).
