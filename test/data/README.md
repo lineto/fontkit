@@ -41,3 +41,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `required-feature.ttf` is a synthetic fixture made with fontTools. Its languages list no features, only the required feature RQD_, which substitutes a by b, so it applies to all glyphs even when disabled.
 
 `cursive-ltr.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its `curs` feature attaches the exit anchor (500, 200) of `a` to the entry anchor (0, 50) of `b`, without the RightToLeft lookup flag.
+
+`device-hinting.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has a weight axis from 400 to 700. Its `kern` feature moves `a b` closer by 10, with a hinting device table for 1 ppem on the advance. Its GDEF variation store holds a delta of 50 at outer index 1 and inner index 1, the start and end size of that device table.

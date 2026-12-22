@@ -98,6 +98,19 @@ describe('glyph positioning', function () {
       });
     });
 
+    it('should not read hinting device tables as variation indexes', function () {
+      let deviceFont = fontkit.openSync(
+        new URL('data/device-hinting.ttf', import.meta.url),
+      );
+      // The hinting device of the kerning pair has the same numbers as an
+      // index of the variation store with a delta of 50. Advances from hb-shape.
+      let { positions } = deviceFont.getVariation({ wght: 700 }).layout('ab');
+      assert.deepEqual(
+        positions.map((p) => p.xAdvance),
+        [490, 500],
+      );
+    });
+
     it('should ignore duplicate features', function () {
       let { positions } = font.layout('Twitter', ['kern', 'kern']);
       return assert.deepEqual(

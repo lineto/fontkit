@@ -337,8 +337,12 @@ export default class GPOSProcessor extends OTProcessor {
   getVariationDelta(device) {
     let variationProcessor = this.font._variationProcessor;
     let variationStore = this.font.GDEF && this.font.GDEF.itemVariationStore;
+    // Only VariationIndex tables (format 0x8000) point into the variation
+    // store. The others hold hinting deltas for sizes, which we ignore.
     // Positions are whole units, so round the delta like HarfBuzz does.
-    return device && variationProcessor && variationStore
+    return device?.deltaFormat === 0x8000 &&
+      variationProcessor &&
+      variationStore
       ? Math.round(
           variationProcessor.getDelta(variationStore, device.a, device.b),
         )

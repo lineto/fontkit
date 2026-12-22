@@ -22,6 +22,7 @@
 - Match the basic and presentation features of the Indic, Khmer, Myanmar and Universal shapers only within a syllable, like HarfBuzz, so their contexts no longer reach into the next syllable, as in क्षत्रिय, which got the wrong i-matra in Circular Devanagari
 - Place composite glyph components by their matched points when ARGS_ARE_XY_VALUES isn't set, and scale their offsets only with SCALED_COMPONENT_OFFSET, like HarfBuzz and FreeType.
 - Move the attached glyph of a left-to-right cursive attachment up or down like HarfBuzz, instead of the glyph it attaches to
+- Ignore hinting device tables in variable fonts, whose sizes were read as an index into the variation store
 
 ### [3.1.1] - 15-12-2026
 
