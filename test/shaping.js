@@ -352,6 +352,24 @@ describe('shaping', function () {
       '223+1974|143+801|39+1176|270@180,80+0|268@1060,50+0|51+1452|101@900,-600+0|15+1798',
     );
 
+    // Like HarfBuzz 15, the mark takes the y offset of its base when it is
+    // attached, not the one later lookups give the base:
+    test(
+      'should not move a mark with its base after attaching it',
+      'Mada/Mada-VF.ttf',
+      'تُّ',
+      '84@382,663+0|87@382,542+0|112@382,394+0|4+767',
+    );
+
+    // mark-cursive.ttf attaches the fatha after the cursive attachment raised
+    // beh, and kerns beh after that, like HarfBuzz's font for its issue 4596:
+    test(
+      'should attach a mark to a cursively attached base',
+      'mark-cursive.ttf',
+      '\u0628\u064e\u062a\u062d',
+      '13+600|8@0,200+600|1@50,500+0|3@50,400+600',
+    );
+
     // Encoded ligatures have one code point, but their anchor tables have one
     // entry per component, and marks attach to the last one:
     test(

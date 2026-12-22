@@ -25,6 +25,7 @@
 - Ignore hinting device tables in variable fonts, whose sizes were read as an index into the variation store
 - Round mark and cursive offsets once at variable instances like HarfBuzz, instead of rounding each anchor
 - Compute the region scalars of variation stores exactly, so exact halves such as -16.5 round like in HarfBuzz
+- Give an attached mark the vertical offset its base has at that point, like HarfBuzz 15, so lookups that move the base up or down later no longer move the mark with it
 
 ### [3.1.1] - 15-12-2026
 

@@ -321,6 +321,15 @@ export default class GPOSProcessor extends OTProcessor {
     // Round the offsets once, not the fractional anchors, like HarfBuzz:
     markPos.xOffset = Math.round(baseCoords.x - markCoords.x);
     markPos.yOffset = Math.round(baseCoords.y - markCoords.y);
+    // Like HarfBuzz, add the y offset of the base now, so lookups that move
+    // the base later leave the mark. Cursive offsets are relative to their
+    // parent until fixCursiveAttachment(), so follow the chain, bounded as it
+    // can be a cycle. fixMarkAttachment() adds the x offset of the base.
+    let index = baseGlyphIndex;
+    for (let count = 0; index != null && count < this.glyphs.length; count++) {
+      markPos.yOffset += this.positions[index].yOffset;
+      index = this.glyphs[index].cursiveAttachment;
+    }
     this.glyphIterator.cur.markAttachment = baseGlyphIndex;
   }
 
@@ -377,7 +386,6 @@ export default class GPOSProcessor extends OTProcessor {
         let j = glyph.markAttachment;
 
         this.positions[i].xOffset += this.positions[j].xOffset;
-        this.positions[i].yOffset += this.positions[j].yOffset;
 
         if (this.direction === 'ltr') {
           for (let k = j; k < i; k++) {
