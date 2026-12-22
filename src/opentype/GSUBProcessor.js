@@ -23,7 +23,7 @@ export default class GSUBProcessor extends OTProcessor {
       return false;
     }
 
-    let codePoint = glyph.codePoints[0];
+    let { codePoint } = glyph;
     switch (codePoint) {
       case 0x200c:
         return (
@@ -166,6 +166,7 @@ export default class GSUBProcessor extends OTProcessor {
             ligature.glyph,
             characters,
             curGlyph.features,
+            curGlyph.codePoint,
           );
           ligatureGlyph.shaperInfo = curGlyph.shaperInfo;
           ligatureGlyph.isLigated = true;

@@ -187,7 +187,7 @@ export class ArabicShaper extends DefaultShaper {
     for (let i = 0; i < glyphs.length; i++) {
       let curAction, prevAction;
       var glyph = glyphs[i];
-      let type = getShapingClass(glyph.codePoints[0]);
+      let type = getShapingClass(glyph.codePoint);
       if (type === ShapingClasses.Transparent) {
         actions[i] = NONE;
         continue;

@@ -79,12 +79,12 @@ export class DefaultShaper {
     // Enable contextual fractions
     for (let i = 0; i < glyphs.length; i++) {
       let glyph = glyphs[i];
-      if (glyph.codePoints[0] === 0x2044) {
+      if (glyph.codePoint === 0x2044) {
         // fraction slash
         let start = i;
         let end = i + 1;
-        while (start > 0 && isDigit(glyphs[start - 1].codePoints[0])) start--;
-        while (end < glyphs.length && isDigit(glyphs[end].codePoints[0])) end++;
+        while (start > 0 && isDigit(glyphs[start - 1].codePoint)) start--;
+        while (end < glyphs.length && isDigit(glyphs[end].codePoint)) end++;
 
         // Like HarfBuzz, only form a fraction with digits on both sides.
         if (start === i || end === i + 1) continue;
@@ -110,7 +110,7 @@ function composeGlyphs(shaper, font, glyphs) {
   let i = 0;
   while (i < glyphs.length) {
     // A cluster starts at a non-mark base glyph...
-    if (glyphs[i].codePoints.length !== 1 || isMark(glyphs[i].codePoints[0])) {
+    if (glyphs[i].codePoints.length !== 1 || isMark(glyphs[i].codePoint)) {
       i++;
       continue;
     }
@@ -119,13 +119,13 @@ function composeGlyphs(shaper, font, glyphs) {
     while (
       end < glyphs.length &&
       glyphs[end].codePoints.length === 1 &&
-      isMark(glyphs[end].codePoints[0])
+      isMark(glyphs[end].codePoint)
     ) {
       end++;
     }
     let input = [];
     for (let j = i; j < end; j++) {
-      input.push(glyphs[j].mirror || glyphs[j].codePoints[0]);
+      input.push(glyphs[j].mirror || glyphs[j].codePoint);
     }
     let composed = composeCodePoints(shaper, font, input);
     if (
@@ -146,7 +146,7 @@ function composeGlyphs(shaper, font, glyphs) {
               : originalCodePoints(glyphs, i, end, composed);
         }
         let { id } = font.glyphForCodePoint(cp);
-        return new GlyphInfo(font, id, codePoints, features);
+        return new GlyphInfo(font, id, codePoints, features, cp);
       });
       glyphs.splice(i, end - i, ...replacement);
     }

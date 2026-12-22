@@ -68,24 +68,26 @@ function isAboveBaseMark(u) {
 function preprocessThai(glyphs, font) {
   let i = 0;
   while (i < glyphs.length) {
-    const u = glyphs[i].codePoints[0];
+    const u = glyphs[i].codePoint;
     if (!isSaraAm(u)) {
       i++;
       continue;
     }
 
     // Decompose SARA AM in place into NIKHAHIT + SARA AA. Both new
-    // glyphs inherit the original GlyphInfo's feature flags.
-    const features = glyphs[i].features;
-    const nikhahit = makeGlyph(font, nikhahitFromSaraAm(u), features);
-    const saraAa = makeGlyph(font, saraAaFromSaraAm(u), features);
+    // glyphs inherit the original GlyphInfo's feature flags. The SARA AA
+    // stays in place and represents the SARA AM in the text, so the text
+    // keeps its order when the NIKHAHIT moves:
+    const { features, codePoints } = glyphs[i];
+    const nikhahit = makeGlyph(font, nikhahitFromSaraAm(u), [], features);
+    const saraAa = makeGlyph(font, saraAaFromSaraAm(u), codePoints, features);
     glyphs.splice(i, 1, nikhahit, saraAa);
 
     // Walk the NIKHAHIT backward over any above-base marks belonging to
     // the same base.
     let nikhahitIndex = i;
     let target = nikhahitIndex;
-    while (target > 0 && isAboveBaseMark(glyphs[target - 1].codePoints[0])) {
+    while (target > 0 && isAboveBaseMark(glyphs[target - 1].codePoint)) {
       target--;
     }
     if (target !== nikhahitIndex) {
@@ -98,9 +100,9 @@ function preprocessThai(glyphs, font) {
   }
 }
 
-function makeGlyph(font, codePoint, features) {
+function makeGlyph(font, codePoint, codePoints, features) {
   const id = font.glyphForCodePoint(codePoint).id;
-  return new GlyphInfo(font, id, [codePoint], features);
+  return new GlyphInfo(font, id, codePoints, features, codePoint);
 }
 
 // ── PUA fallback shaping ────────────────────────────────────────────────
@@ -275,7 +277,7 @@ function applyThaiPuaShaping(glyphs, font) {
   let baseIndex = 0;
 
   for (let i = 0; i < glyphs.length; i++) {
-    const u = glyphs[i].codePoints[0];
+    const u = glyphs[i].codePoint;
     const mt = getMarkType(u);
 
     if (mt === NOT_MARK) {
@@ -291,23 +293,22 @@ function applyThaiPuaShaping(glyphs, font) {
     aboveState = aboveNext;
     belowState = belowNext;
 
-    // At least one of the two actions is NOP; the other wins.
+    // At least one of the two actions is NOP; the other wins. Like
+    // HarfBuzz, only replace the glyph, and keep the character it shows:
     const action = aboveAction !== NOP ? aboveAction : belowAction;
     if (action === NOP) continue;
 
     if (action === RD) {
       const target = glyphs[baseIndex];
-      const newCp = thaiPuaShape(target.codePoints[0], action, font);
-      if (newCp !== target.codePoints[0]) {
+      const newCp = thaiPuaShape(target.codePoint, action, font);
+      if (newCp !== target.codePoint) {
         target.id = font.glyphForCodePoint(newCp).id;
-        target.codePoints = [newCp];
       }
     } else {
       const target = glyphs[i];
       const newCp = thaiPuaShape(u, action, font);
       if (newCp !== u) {
         target.id = font.glyphForCodePoint(newCp).id;
-        target.codePoints = [newCp];
       }
     }
   }

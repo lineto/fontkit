@@ -211,7 +211,7 @@ const SYLLABLE_TYPES = [
 ];
 
 function setupSyllables(font, glyphs) {
-  let categories = glyphs.map((glyph) => lookupCategory(glyph.codePoints[0]));
+  let categories = glyphs.map((glyph) => lookupCategory(glyph.codePoint));
   let syllable = 0;
   let setInfo = (start, end, syllableType) => {
     ++syllable;

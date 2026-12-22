@@ -26,6 +26,7 @@
 - Round mark and cursive offsets once at variable instances like HarfBuzz, instead of rounding each anchor
 - Compute the region scalars of variation stores exactly, so exact halves such as -16.5 round like in HarfBuzz
 - Give an attached mark the vertical offset its base has at that point, like HarfBuzz 15, so lookups that move the base up or down later no longer move the mark with it
+- Keep the text in the code points of the glyphs that the Thai, Lao, Indic and Universal shapers split characters into, like the clusters of HarfBuzz: the last part keeps the character, such as SARA AM, and the others get none. Glyphs that legacy Thai fonts replace with private-use glyphs keep their characters too.
 
 ### [3.1.1] - 15-12-2026
 

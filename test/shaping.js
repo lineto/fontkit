@@ -580,6 +580,56 @@ describe('shaping', function () {
     );
   });
 
+  describe('code points of decomposed characters', function () {
+    // Like the clusters of HarfBuzz, the glyphs keep the text: the last part
+    // of a decomposed character keeps its code point, the others get none.
+    let hex = (codePoints) => codePoints.map((cp) => cp.toString(16)).join();
+    let layout = (file, text) => {
+      let font = fontkit.openSync(new URL('data/' + file, import.meta.url));
+      let { glyphs } = font.layout(text);
+      return glyphs.map((g) => `${g.name || g.id}=${hex(g.codePoints)}`);
+    };
+
+    it('keeps SARA AM in the text after the moved NIKHAHIT', function () {
+      assert.deepEqual(layout('NotoSans/NotoSansThai-Regular.ttf', 'น้ำ'), [
+        'uni0E19=e19',
+        'uni0E4D=',
+        'uni0E49.small=e49',
+        'uni0E32=e33',
+      ]);
+    });
+
+    it('keeps the text of private-use glyphs', function () {
+      assert.deepEqual(layout('thai-pua.ttf', 'ป่ำ'), [
+        'uni0E1B=e1b',
+        'uni0E4D=',
+        'uniF713=e48',
+        'uni0E32=e33',
+      ]);
+      assert.deepEqual(layout('thai-pua.ttf', 'ญุ่'), [
+        'uniF70F=e0d',
+        'uni0E38=e38',
+        'uniF70A=e48',
+      ]);
+    });
+
+    it('keeps split matras in the text', function () {
+      assert.deepEqual(layout('NotoSans/NotoSansBengali-Regular.ttf', 'কো'), [
+        '446=',
+        '19=995',
+        '53=9cb',
+      ]);
+    });
+
+    it('keeps split vowels in the text', function () {
+      assert.deepEqual(layout('NotoSans/NotoSansBalinese-Regular.ttf', 'ᬓᭀ'), [
+        '66=',
+        '23=1b13',
+        '57=1b40',
+      ]);
+    });
+  });
+
   describe('hebrew shaper', function () {
     // Plain consonants — sanity check that the Hebrew shaper routes
     // through DefaultShaper without disturbing basic consonant runs.

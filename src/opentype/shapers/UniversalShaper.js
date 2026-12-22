@@ -141,14 +141,16 @@ export class UniversalShaper extends DefaultShaper {
   static assignFeatures(plan, glyphs) {
     super.assignFeatures(plan, glyphs);
 
-    // Decompose split vowels
+    // Decompose split vowels, like split matras in the Indic shaper
     // TODO: do this in a more general unicode normalizer
     for (let i = glyphs.length - 1; i >= 0; i--) {
-      let codepoint = glyphs[i].codePoints[0];
-      if (decompositions[codepoint]) {
-        let decomposed = decompositions[codepoint].map((c) => {
+      let { codePoint, codePoints, features } = glyphs[i];
+      let d = decompositions[codePoint];
+      if (d) {
+        let decomposed = d.map((c, index) => {
           let g = plan.font.glyphForCodePoint(c);
-          return new GlyphInfo(plan.font, g.id, [c], glyphs[i].features);
+          let text = index === d.length - 1 ? codePoints : [];
+          return new GlyphInfo(plan.font, g.id, text, features, c);
         });
 
         glyphs.splice(i, 1, ...decomposed);
@@ -158,7 +160,7 @@ export class UniversalShaper extends DefaultShaper {
 }
 
 function useCategory(glyph) {
-  return trie.get(glyph.codePoints[0]);
+  return trie.get(glyph.codePoint);
 }
 
 class USEInfo {

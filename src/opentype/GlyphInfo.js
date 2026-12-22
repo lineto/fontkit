@@ -1,11 +1,14 @@
-import { getCategory } from 'unicode-properties';
+import { getCategory, isMark } from 'unicode-properties';
 import OTProcessor from './OTProcessor';
 import { isDefaultIgnorable } from '../utils';
 
 export default class GlyphInfo {
-  constructor(font, id, codePoints = [], features) {
+  constructor(font, id, codePoints = [], features, codePoint = codePoints[0]) {
     this._font = font;
+    // The text this glyph represents, and the code point the shapers work
+    // with, which differ once a shaper decomposes a character:
     this.codePoints = codePoints;
+    this.codePoint = codePoint;
     this.id = id;
 
     this.features = {};
@@ -52,12 +55,14 @@ export default class GlyphInfo {
         : 0;
     } else {
       // Like HarfBuzz, only make non-spacing marks into marks, and never
-      // default ignorables such as the combining grapheme joiner:
+      // default ignorables such as the combining grapheme joiner. A mark
+      // represents only marks in the text, or none, as the first parts of a
+      // decomposed mark:
       this.isMark =
-        this.codePoints.length > 0 &&
-        this.codePoints.every(
-          (cp) => getCategory(cp) === 'Mn' && !isDefaultIgnorable(cp),
-        );
+        this.codePoint !== undefined &&
+        getCategory(this.codePoint) === 'Mn' &&
+        !isDefaultIgnorable(this.codePoint) &&
+        this.codePoints.every(isMark);
       this.isBase = !this.isMark;
       this.isLigature = this.codePoints.length > 1;
       this.markAttachmentType = 0;
@@ -67,10 +72,16 @@ export default class GlyphInfo {
   get isDefaultIgnorable() {
     // Like HarfBuzz, a default ignorable that GSUB substituted is a glyph like
     // any other, e.g. a soft hyphen replaced by its `case` form:
-    return !this.substituted && isDefaultIgnorable(this.codePoints[0]);
+    return !this.substituted && isDefaultIgnorable(this.codePoint);
   }
 
   copy() {
-    return new GlyphInfo(this._font, this.id, this.codePoints, this.features);
+    return new GlyphInfo(
+      this._font,
+      this.id,
+      this.codePoints,
+      this.features,
+      this.codePoint,
+    );
   }
 }

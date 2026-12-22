@@ -150,15 +150,17 @@ export class IndicShaper extends DefaultShaper {
   static assignFeatures(plan, glyphs) {
     super.assignFeatures(plan, glyphs);
 
-    // Decompose split matras
+    // Decompose split matras. The last part stays in place and represents
+    // the matra in the text, so the text keeps its order when the others move.
     // TODO: do this in a more general unicode normalizer
     for (let i = glyphs.length - 1; i >= 0; i--) {
-      let codepoint = glyphs[i].codePoints[0];
-      let d = INDIC_DECOMPOSITIONS[codepoint] || decompositions[codepoint];
+      let { codePoint, codePoints, features } = glyphs[i];
+      let d = INDIC_DECOMPOSITIONS[codePoint] || decompositions[codePoint];
       if (d) {
-        let decomposed = d.map((c) => {
+        let decomposed = d.map((c, index) => {
           let g = plan.font.glyphForCodePoint(c);
-          return new GlyphInfo(plan.font, g.id, [c], glyphs[i].features);
+          let text = index === d.length - 1 ? codePoints : [];
+          return new GlyphInfo(plan.font, g.id, text, features, c);
         });
 
         glyphs.splice(i, 1, ...decomposed);
@@ -168,11 +170,11 @@ export class IndicShaper extends DefaultShaper {
 }
 
 function indicCategory(glyph) {
-  return trie.get(glyph.codePoints[0]) >> 8;
+  return trie.get(glyph.codePoint) >> 8;
 }
 
 function indicPosition(glyph) {
-  return 1 << (trie.get(glyph.codePoints[0]) & 0xff);
+  return 1 << (trie.get(glyph.codePoint) & 0xff);
 }
 
 class IndicInfo {
@@ -1131,7 +1133,7 @@ function finalReordering(font, glyphs, plan) {
     // Apply 'init' to the Left Matra if it's a word start.
     if (
       glyphs[start].shaperInfo.position === POSITIONS.Pre_M &&
-      (!start || !/Cf|Mn/.test(getCategory(glyphs[start - 1].codePoints[0])))
+      (!start || !/Cf|Mn/.test(getCategory(glyphs[start - 1].codePoint)))
     ) {
       glyphs[start].features.init = true;
     }

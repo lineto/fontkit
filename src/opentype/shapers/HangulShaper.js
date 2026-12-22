@@ -36,7 +36,7 @@ export class HangulShaper extends DefaultShaper {
     while (i < glyphs.length) {
       let action;
       let glyph = glyphs[i];
-      let code = glyph.codePoints[0];
+      let code = glyph.codePoint;
       let type = getType(code);
 
       [action, state] = STATE_TABLE[state][type];
@@ -192,7 +192,7 @@ function getGlyph(font, code, features) {
 
 function decompose(glyphs, i, font) {
   let glyph = glyphs[i];
-  let code = glyph.codePoints[0];
+  let code = glyph.codePoint;
 
   let s = code - HANGUL_BASE;
   let t = T_BASE + (s % T_COUNT);
@@ -231,10 +231,10 @@ function decompose(glyphs, i, font) {
 
 function compose(glyphs, i, font) {
   let glyph = glyphs[i];
-  let code = glyphs[i].codePoints[0];
+  let code = glyphs[i].codePoint;
   let type = getType(code);
 
-  let prev = glyphs[i - 1].codePoints[0];
+  let prev = glyphs[i - 1].codePoint;
   let prevType = getType(prev);
 
   // Figure out what type of syllable we're dealing with
@@ -255,8 +255,8 @@ function compose(glyphs, i, font) {
       tjmo = glyph;
     }
 
-    let l = ljmo.codePoints[0];
-    let v = vjmo.codePoints[0];
+    let l = ljmo.codePoint;
+    let v = vjmo.codePoint;
 
     // Make sure L and V are combining characters
     if (isCombiningL(l) && isCombiningV(v)) {
@@ -264,7 +264,7 @@ function compose(glyphs, i, font) {
     }
   }
 
-  let t = (tjmo && tjmo.codePoints[0]) || T_BASE;
+  let t = (tjmo && tjmo.codePoint) || T_BASE;
   if (lv != null && (t === T_BASE || isCombiningT(t))) {
     let s = lv + (t - T_BASE);
 
@@ -313,14 +313,14 @@ function getLength(code) {
 
 function reorderToneMark(glyphs, i, font) {
   let glyph = glyphs[i];
-  let code = glyphs[i].codePoints[0];
+  let code = glyphs[i].codePoint;
 
   // Move tone mark to the beginning of the previous syllable, unless it is zero width
   if (font.glyphForCodePoint(code).advanceWidth === 0) {
     return;
   }
 
-  let prev = glyphs[i - 1].codePoints[0];
+  let prev = glyphs[i - 1].codePoint;
   let len = getLength(prev);
 
   glyphs.splice(i, 1);
@@ -329,7 +329,7 @@ function reorderToneMark(glyphs, i, font) {
 
 function insertDottedCircle(glyphs, i, font) {
   let glyph = glyphs[i];
-  let code = glyphs[i].codePoints[0];
+  let code = glyphs[i].codePoint;
 
   if (font.hasGlyphForCodePoint(DOTTED_CIRCLE)) {
     let dottedCircle = getGlyph(font, DOTTED_CIRCLE, glyph.features);

@@ -103,10 +103,10 @@ function composeHebrewPair(a, b) {
 function composeHebrew(glyphs, font) {
   let i = 0;
   while (i + 1 < glyphs.length) {
-    let composed = glyphs[i].codePoints[0];
+    let composed = glyphs[i].codePoint;
     let consumed = 1;
     while (i + consumed < glyphs.length) {
-      const b = glyphs[i + consumed].codePoints[0];
+      const b = glyphs[i + consumed].codePoint;
       const ab = composeHebrewPair(composed, b);
       if (ab == null || !font.hasGlyphForCodePoint(ab)) break;
       composed = ab;
@@ -116,8 +116,9 @@ function composeHebrew(glyphs, font) {
       let cps = [];
       for (let j = 0; j < consumed; j++)
         cps = cps.concat(glyphs[i + j].codePoints);
-      glyphs[i].id = font.glyphForCodePoint(composed).id;
       glyphs[i].codePoints = cps;
+      glyphs[i].codePoint = composed;
+      glyphs[i].id = font.glyphForCodePoint(composed).id;
       glyphs.splice(i + 1, consumed - 1);
     }
     i++;
@@ -156,7 +157,7 @@ function isMetegOrBelow(cp) {
 function reorderMarksHebrew(glyphs) {
   for (let i = 2; i < glyphs.length; i++) {
     const triplet = [glyphs[i - 2], glyphs[i - 1], glyphs[i]];
-    const cps = triplet.map((g) => g.codePoints[0]);
+    const cps = triplet.map((g) => g.codePoint);
     if (
       cps.some((cp) => isPatahOrQamats(cp)) &&
       cps.some((cp) => isShevaOrHiriq(cp)) &&
@@ -164,9 +165,9 @@ function reorderMarksHebrew(glyphs) {
     ) {
       // Settle to [patah/qamats, meteg/below, sheva/hiriq] — the order
       // HarfBuzz emits after its swap.
-      const patah = triplet.find((g) => isPatahOrQamats(g.codePoints[0]));
-      const sheva = triplet.find((g) => isShevaOrHiriq(g.codePoints[0]));
-      const meteg = triplet.find((g) => isMetegOrBelow(g.codePoints[0]));
+      const patah = triplet.find((g) => isPatahOrQamats(g.codePoint));
+      const sheva = triplet.find((g) => isShevaOrHiriq(g.codePoint));
+      const meteg = triplet.find((g) => isMetegOrBelow(g.codePoint));
       glyphs[i - 2] = patah;
       glyphs[i - 1] = meteg;
       glyphs[i] = sheva;
