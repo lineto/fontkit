@@ -29,6 +29,9 @@ export default class GlyphInfo {
     this.shaperInfo = null;
     this.substituted = false;
     this.isMultiplied = false;
+    // Whether this is a combining grapheme joiner that kept marks from being
+    // reordered, set in normalization:
+    this.blocksReordering = false;
     // The mirror of this glyph's character in right-to-left text, set before
     // normalization, which composes it instead of the character like
     // HarfBuzz. Glyphs that shaping creates later have 0.

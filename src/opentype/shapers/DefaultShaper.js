@@ -156,13 +156,13 @@ function composeGlyphs(shaper, font, glyphs) {
     let composed = composeCodePoints(shaper, font, input);
     if (
       composed.length !== input.length ||
-      composed.some((cp, index) => cp !== input[index])
+      composed.some(({ codePoint }, index) => codePoint !== input[index])
     ) {
       // At this stage the glyphs only differ in rtlm, which a mirrored base
       // does not have, so the rebuilt base (precomposed or not) inherits the
       // features of the base and any leftover marks those of the marks. A
       // mirrored base keeps the code points of the text.
-      let replacement = composed.map((cp, index) => {
+      let replacement = composed.map(({ codePoint: cp }, index) => {
         let { features } = index === 0 ? glyphs[i] : glyphs[end - 1];
         let codePoints = [cp];
         if (index === 0 && glyphs[i].mirror) {
@@ -176,6 +176,9 @@ function composeGlyphs(shaper, font, glyphs) {
       });
       glyphs.splice(i, end - i, ...replacement);
     }
+    composed.forEach(({ blocksReordering }, index) => {
+      glyphs[i + index].blocksReordering = blocksReordering;
+    });
     i += composed.length;
   }
 }
@@ -185,7 +188,7 @@ function composeGlyphs(shaper, font, glyphs) {
 function originalCodePoints(glyphs, start, end, composed) {
   let marks = glyphs.slice(start + 1, end).map((glyph) => glyph.codePoints[0]);
   for (let leftover of composed.slice(1)) {
-    let index = marks.indexOf(leftover);
+    let index = marks.indexOf(leftover.codePoint);
     if (index !== -1) marks.splice(index, 1);
   }
   let text = String.fromCodePoint(glyphs[start].codePoints[0], ...marks);
@@ -204,7 +207,7 @@ function composeCodePoints(shaper, font, codePoints) {
     codePoints.length === 1 &&
     font.hasGlyphForCodePoint(codePoints[0])
   ) {
-    return codePoints;
+    return codePoints.map(normalizationChar);
   }
 
   let hasGlyph = (part) => font.hasGlyphForCodePoint(part.codePoint);
@@ -238,7 +241,17 @@ function composeCodePoints(shaper, font, codePoints) {
     }
   }
 
-  return recompose(shaper, font, decomposed).map((part) => part.codePoint);
+  // Like HarfBuzz, matching skips a CGJ unless the marks around it would have
+  // changed their order without it:
+  for (let i = 1; i < decomposed.length - 1; i++) {
+    let next = decomposed[i + 1].combiningClass;
+    decomposed[i].blocksReordering =
+      decomposed[i].codePoint === 0x034f &&
+      next > 0 &&
+      decomposed[i - 1].combiningClass > next;
+  }
+
+  return recompose(shaper, font, decomposed);
 }
 
 function recompose(shaper, font, characters) {
@@ -340,6 +353,7 @@ function normalizationChar(codePoint) {
     : COMBINING_CLASSES[name];
   return {
     codePoint,
+    blocksReordering: false,
     combiningClass:
       MODIFIED_COMBINING_CLASSES_BY_CODE_POINT[codePoint] ??
       MODIFIED_COMBINING_CLASSES[combiningClass] ??

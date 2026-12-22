@@ -387,6 +387,44 @@ describe('shaping', function () {
       'b᠎b',
       '4+500|1+0',
     );
+
+    // grapheme-joiner.ttf was built with fontTools from this feature file:
+    //
+    //   feature liga {
+    //     sub acutecomb dotbelowcomb by acute_dotbelow;
+    //     sub dotbelowcomb acutecomb by dotbelow_acute;
+    //   } liga;
+    //
+    //   markClass [acutecomb dotbelowcomb acute_dotbelow dotbelow_acute]
+    //     <anchor 0 0> @marks;
+    //
+    //   feature mark {
+    //     pos base a <anchor 200 300> mark @marks;
+    //   } mark;
+    test(
+      'should form a ligature across a combining grapheme joiner',
+      'grapheme-joiner.ttf',
+      'a\u0323\u034f\u0301',
+      '2+500|6@-300,300+0|1+0',
+    );
+
+    it('should keep a combining grapheme joiner that blocks mark reordering', function () {
+      let font = fontkit.openSync(
+        new URL('data/grapheme-joiner.ttf', import.meta.url),
+      );
+      let { glyphs } = font.layout('a\u0301\u034f\u0323');
+      assert.deepEqual(
+        glyphs.map((glyph) => glyph.name),
+        ['a', 'acutecomb', 'space', 'dotbelowcomb'],
+      );
+    });
+
+    test(
+      'should skip a combining grapheme joiner between letters',
+      'default-ignorables.ttf',
+      'b\u034fb',
+      '4+500|1+0',
+    );
   });
 
   describe('arabic shaper', function () {

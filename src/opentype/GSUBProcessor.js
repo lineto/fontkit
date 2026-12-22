@@ -16,8 +16,9 @@ export default class GSUBProcessor extends OTProcessor {
 
   // Like HarfBuzz, keep ZWNJ in the input, ZWJ in the input of the features
   // that the shaper needs it in, ZWNJ in their context, and the hidden
-  // ignorables (CGJ, Mongolian free variation selectors, tags) throughout,
-  // since they can block or select substitutions:
+  // ignorables (Mongolian free variation selectors, tags, and CGJ where it
+  // blocks the reordering of marks) throughout, since they can block or select
+  // substitutions:
   isSkippable(glyph) {
     if (!super.isSkippable(glyph)) {
       return false;
@@ -37,7 +38,7 @@ export default class GSUBProcessor extends OTProcessor {
         );
       default:
         return !(
-          codePoint === 0x034f ||
+          glyph.blocksReordering ||
           (0x180b <= codePoint && codePoint <= 0x180d) ||
           (0xe0020 <= codePoint && codePoint <= 0xe007f)
         );
