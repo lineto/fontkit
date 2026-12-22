@@ -189,6 +189,27 @@ describe('shaping', function () {
     );
 
     test(
+      'should attach a mark to its base across a zero width non-joiner',
+      'FiraSans/FiraSans-Regular.ttf',
+      'a\u200c\u0301',
+      '340+544|2+0|2479@-133,0+0',
+    );
+
+    test(
+      'should attach an Arabic mark to its base across a zero width non-joiner',
+      'NotoSans/NotoKufiArabic-Regular.ttf',
+      '\u0628\u200c\u064e',
+      '100@800,-600+0|3+0|133+1593',
+    );
+
+    test(
+      'should attach a mark to its ligature across a zero width non-joiner',
+      'NotoSans/NotoKufiArabic-Regular.ttf',
+      '\u0644\u0627\u200c\u064e',
+      '100@300,-140+0|3+0|50+1380',
+    );
+
+    test(
       'should form a ligature across a zero width joiner',
       'FiraSans/FiraSans-Regular.ttf',
       'f‍i',

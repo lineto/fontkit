@@ -167,11 +167,13 @@ export default class GPOSProcessor extends OTProcessor {
           return false;
         }
 
-        // search backward for a base glyph
+        // Search backward for a base glyph, skipping default ignorables like
+        // HarfBuzz:
         let baseGlyphIndex = this.glyphIterator.index;
         while (
           --baseGlyphIndex >= 0 &&
           (this.glyphs[baseGlyphIndex].isMark ||
+            this.isSkippable(this.glyphs[baseGlyphIndex]) ||
             this.glyphs[baseGlyphIndex].ligatureComponent > 0)
         );
 
@@ -200,9 +202,13 @@ export default class GPOSProcessor extends OTProcessor {
           return false;
         }
 
-        // search backward for a base glyph
+        // Search backward for a ligature, skipping default ignorables too:
         let baseGlyphIndex = this.glyphIterator.index;
-        while (--baseGlyphIndex >= 0 && this.glyphs[baseGlyphIndex].isMark);
+        while (
+          --baseGlyphIndex >= 0 &&
+          (this.glyphs[baseGlyphIndex].isMark ||
+            this.isSkippable(this.glyphs[baseGlyphIndex]))
+        );
 
         if (baseGlyphIndex < 0) {
           return false;
