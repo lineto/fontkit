@@ -154,6 +154,18 @@ describe('variations', function () {
       );
     });
 
+    it('reads HVAR advance width mappings in format 1', function () {
+      let font = fontkit.openSync(
+        new URL('data/hvar-index-map.ttf', import.meta.url),
+      );
+
+      let glyphs = font.getVariation({ wght: 550 }).glyphsForString('ab');
+      assert.deepEqual(
+        glyphs.map((glyph) => glyph.advanceWidth),
+        [550, 600],
+      );
+    });
+
     it('uses the glyph index for VVAR advances without a mapping', function () {
       let [font] = fontkit.openSync(
         new URL('data/vertical-advances.ttc', import.meta.url),
