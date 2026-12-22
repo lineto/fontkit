@@ -19,11 +19,12 @@ export default class GPOSProcessor extends OTProcessor {
       position.yOffset += value.yPlacement;
     }
 
-    // Adjustments for font variations
-    position.xOffset += this.getVariationDelta(value.xPlaDevice);
-    position.yOffset += this.getVariationDelta(value.yPlaDevice);
-    position.xAdvance += this.getVariationDelta(value.xAdvDevice);
-    position.yAdvance += this.getVariationDelta(value.yAdvDevice);
+    // Adjustments for font variations. Positions are whole units, so round
+    // each delta like HarfBuzz does:
+    position.xOffset += Math.round(this.getVariationDelta(value.xPlaDevice));
+    position.yOffset += Math.round(this.getVariationDelta(value.yPlaDevice));
+    position.xAdvance += Math.round(this.getVariationDelta(value.xAdvDevice));
+    position.yAdvance += Math.round(this.getVariationDelta(value.yAdvDevice));
 
     // TODO: device tables
   }
@@ -134,27 +135,27 @@ export default class GPOSProcessor extends OTProcessor {
 
         switch (this.direction) {
           case 'ltr':
-            cur.xAdvance = exit.x + cur.xOffset;
+            cur.xAdvance = Math.round(exit.x) + cur.xOffset;
 
-            d = entry.x + next.xOffset;
+            d = Math.round(entry.x) + next.xOffset;
             next.xAdvance -= d;
             next.xOffset -= d;
             break;
 
           case 'rtl':
-            d = exit.x + cur.xOffset;
+            d = Math.round(exit.x) + cur.xOffset;
             cur.xAdvance -= d;
             cur.xOffset -= d;
-            next.xAdvance = entry.x + next.xOffset;
+            next.xAdvance = Math.round(entry.x) + next.xOffset;
             break;
         }
 
         if (this.glyphIterator.flags.rightToLeft) {
           this.glyphIterator.cur.cursiveAttachment = nextIndex;
-          cur.yOffset = entry.y - exit.y;
+          cur.yOffset = Math.round(entry.y - exit.y);
         } else {
           nextGlyph.cursiveAttachment = this.glyphIterator.index;
-          next.yOffset = exit.y - entry.y;
+          next.yOffset = Math.round(exit.y - entry.y);
         }
 
         return true;
@@ -317,8 +318,9 @@ export default class GPOSProcessor extends OTProcessor {
     let basePos = this.positions[baseGlyphIndex];
     let markPos = this.positions[this.glyphIterator.index];
 
-    markPos.xOffset = baseCoords.x - markCoords.x;
-    markPos.yOffset = baseCoords.y - markCoords.y;
+    // Round the offsets once, not the fractional anchors, like HarfBuzz:
+    markPos.xOffset = Math.round(baseCoords.x - markCoords.x);
+    markPos.yOffset = Math.round(baseCoords.y - markCoords.y);
     this.glyphIterator.cur.markAttachment = baseGlyphIndex;
   }
 
@@ -339,13 +341,10 @@ export default class GPOSProcessor extends OTProcessor {
     let variationStore = this.font.GDEF && this.font.GDEF.itemVariationStore;
     // Only VariationIndex tables (format 0x8000) point into the variation
     // store. The others hold hinting deltas for sizes, which we ignore.
-    // Positions are whole units, so round the delta like HarfBuzz does.
     return device?.deltaFormat === 0x8000 &&
       variationProcessor &&
       variationStore
-      ? Math.round(
-          variationProcessor.getDelta(variationStore, device.a, device.b),
-        )
+      ? variationProcessor.getDelta(variationStore, device.a, device.b)
       : 0;
   }
 

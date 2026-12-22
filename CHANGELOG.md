@@ -23,6 +23,7 @@
 - Place composite glyph components by their matched points when ARGS_ARE_XY_VALUES isn't set, and scale their offsets only with SCALED_COMPONENT_OFFSET, like HarfBuzz and FreeType.
 - Move the attached glyph of a left-to-right cursive attachment up or down like HarfBuzz, instead of the glyph it attaches to
 - Ignore hinting device tables in variable fonts, whose sizes were read as an index into the variation store
+- Round mark and cursive offsets once at variable instances like HarfBuzz, instead of rounding each anchor
 
 ### [3.1.1] - 15-12-2026
 

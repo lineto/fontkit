@@ -98,6 +98,24 @@ describe('glyph positioning', function () {
       });
     });
 
+    it('should round mark offsets once at variable instances', function () {
+      let anchorFont = fontkit.openSync(
+        new URL('data/anchor-variations.ttf', import.meta.url),
+      );
+      // At wght 460, the base anchor is 0.6 higher and the mark anchor 0.2,
+      // which only round to the same offset as a whole. Offsets from hb-shape.
+      let { positions } = anchorFont
+        .getVariation({ wght: 460 })
+        .layout('a\u0301');
+      assert.deepEqual(
+        positions.map((p) => [p.xOffset, p.yOffset]),
+        [
+          [0, 0],
+          [-250, 500],
+        ],
+      );
+    });
+
     it('should not read hinting device tables as variation indexes', function () {
       let deviceFont = fontkit.openSync(
         new URL('data/device-hinting.ttf', import.meta.url),
