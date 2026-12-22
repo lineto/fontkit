@@ -156,6 +156,22 @@ describe('shaping', function () {
       '9+500|12+0|11+500|9+500|12+0|11+500',
     );
 
+    // shared-lookup.ttf was built with fontTools from this feature file:
+    //
+    //   lookup STEP {
+    //     sub a by b;
+    //     sub b by c;
+    //   } STEP;
+    //
+    //   feature locl { lookup STEP; } locl;
+    //   feature ccmp { lookup STEP; } ccmp;
+    test(
+      'should apply a lookup listed by two features of a stage once',
+      'shared-lookup.ttf',
+      'a',
+      '2+600',
+    );
+
     // lookup-start-ignore.ttf was built with fontTools from this feature file:
     //
     //   feature ccmp {

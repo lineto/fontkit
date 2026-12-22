@@ -61,7 +61,9 @@ describe('opentype', function () {
 
       let calls = 0;
       processor.lookupsForFeatures = (tags) =>
-        tags.includes(feature) ? [{ feature, lookup: lookups[0] }] : [];
+        tags.includes(feature)
+          ? [{ features: [feature], lookup: lookups[0] }]
+          : [];
       processor.table.lookupList.get = (index) => {
         calls++;
         return lookups[index];

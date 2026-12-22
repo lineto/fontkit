@@ -132,29 +132,36 @@ export default class OTProcessor {
   }
 
   lookupsForFeatures(userFeatures = [], exclude) {
-    let lookups = [];
+    // Like HarfBuzz, apply each lookup of a stage once, to the glyphs that have
+    // any of the features that list it:
+    let lookupsByIndex = new Map();
     for (let tag of userFeatures) {
       let feature = this.features[tag];
       if (!feature) {
         continue;
       }
 
-      // A feature may list a lookup more than once, which HarfBuzz applies once:
-      for (let lookupIndex of new Set(feature.lookupListIndexes)) {
+      for (let lookupIndex of feature.lookupListIndexes) {
         if (exclude && exclude.indexOf(lookupIndex) !== -1) {
           continue;
         }
 
-        lookups.push({
-          feature: tag,
-          index: lookupIndex,
-          lookup: this.table.lookupList.get(lookupIndex),
-        });
+        if (!lookupsByIndex.has(lookupIndex)) {
+          lookupsByIndex.set(lookupIndex, {
+            features: [],
+            index: lookupIndex,
+            lookup: this.table.lookupList.get(lookupIndex),
+          });
+        }
+
+        let { features } = lookupsByIndex.get(lookupIndex);
+        if (!features.includes(tag)) {
+          features.push(tag);
+        }
       }
     }
 
-    lookups.sort((a, b) => a.index - b.index);
-    return lookups;
+    return [...lookupsByIndex.values()].sort((a, b) => a.index - b.index);
   }
 
   substituteFeatureForVariations(featureIndex) {
@@ -217,10 +224,7 @@ export default class OTProcessor {
       this.isSkippable(glyph),
     );
 
-    for (let { feature, lookup } of lookups) {
-      this.currentFeature = feature;
-      let isPerSyllable = this.perSyllableFeatures?.has(feature);
-
+    for (let { features, lookup } of lookups) {
       let direction = this.isReverseLookup(lookup) ? -1 : 1;
       // Start before the first glyph, so moving onto it skips ignored glyphs:
       let startIndex = direction === -1 ? glyphs.length : -1;
@@ -234,8 +238,12 @@ export default class OTProcessor {
       // Apply lookups to default ignorables too, which only matching skips:
       while (this.glyphIterator.move(direction, () => true)) {
         let glyph = this.glyphIterator.cur;
-        if (feature in glyph.features) {
-          this.glyphIterator.syllable = isPerSyllable
+        // Apply the lookup for the first of its features that the glyph has:
+        this.currentFeature = features.find((tag) => tag in glyph.features);
+        if (this.currentFeature) {
+          this.glyphIterator.syllable = this.perSyllableFeatures?.has(
+            this.currentFeature,
+          )
             ? glyph.shaperInfo?.syllable
             : null;
           for (let table of lookup.subTables) {

@@ -35,3 +35,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `composite-offsets.ttf` is a synthetic fixture made with fontTools' FontBuilder. Its glyph for `c` places a 100 × 100 square scaled by 1.5 with an offset of 100 and `SCALED_COMPONENT_OFFSET`. Its glyph for `d` matches point 0 of a 50 × 50 square to point 2 of that square, with `ARGS_ARE_XY_VALUES` unset.
 
 `lookup-start-ignore.ttf` is a synthetic fixture made with fontTools. Its ccmp lookup ignores base glyphs and substitutes the base glyphs a and b, so it must not apply to either.
+
+`shared-lookup.ttf` is a synthetic fixture made with fontTools. Its locl and ccmp features list the same lookup, which substitutes a by b and b by c, so it must apply only once.
