@@ -125,6 +125,8 @@ export class IndicShaper extends DefaultShaper {
   }
 
   static assignFeatures(plan, glyphs) {
+    super.assignFeatures(plan, glyphs);
+
     // Decompose split matras
     // TODO: do this in a more general unicode normalizer
     for (let i = glyphs.length - 1; i >= 0; i--) {

@@ -17,6 +17,7 @@
 - Only form automatic fractions around a fraction slash with digits on both sides, like HarfBuzz, so a lone digit next to it, as in `1⁄` or `a⁄2`, no longer turns into a numerator or denominator.
 - Keep the code points of hidden default ignorables, such as a soft hyphen, on the space glyph that replaces them, so mapping glyphs back to text no longer turns them into U+0020.
 - Only treat non-spacing marks as marks in fonts without GDEF glyph classes, and never default ignorables such as the combining grapheme joiner, like HarfBuzz, so enclosing and spacing marks keep their advances.
+- Compose canonical equivalents and form automatic fractions in Indic and USE runs too, like HarfBuzz, so `o` followed by U+0301 in a Devanagari run uses the font's `oacute`.
 
 ### [3.1.1] - 15-12-2026
 

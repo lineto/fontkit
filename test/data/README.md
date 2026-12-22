@@ -27,3 +27,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `NotoSans/NotoSansDevanagari-DFLT.ttf` is a subset of `NotoSans/NotoSansDevanagari-Regular.ttf` (OFL) to the characters of `दु के र्`, made with fontTools' pyftsubset. Its GSUB and GPOS scripts `dev2` and `deva` were renamed to `DFLT` and `latn`, like in fonts that list their Devanagari lookups only under those scripts.
 
 `mark-classes.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has no GDEF table, so its glyph classes come from Unicode. It maps the non-spacing mark U+0301, the enclosing mark U+20DD, the spacing mark U+1D165 and the combining grapheme joiner U+034F, which its `ccmp` replaces with the visible `uni034F.alt`. Its `kern` feature gives it a GPOS table, so marks aren't positioned by fallback.
+
+`composition.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Next to Devanagari and Balinese letters, it maps `o`, U+0301 and the precomposed `oacute`, and its `numr` and `dnom` features replace the Devanagari digits one and two.

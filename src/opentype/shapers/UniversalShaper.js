@@ -123,6 +123,8 @@ export class UniversalShaper extends DefaultShaper {
   }
 
   static assignFeatures(plan, glyphs) {
+    super.assignFeatures(plan, glyphs);
+
     // Decompose split vowels
     // TODO: do this in a more general unicode normalizer
     for (let i = glyphs.length - 1; i >= 0; i--) {

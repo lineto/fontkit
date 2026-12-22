@@ -3710,6 +3710,32 @@ describe('shaping', function () {
     );
   });
 
+  describe('common preprocessing in Indic and USE runs', function () {
+    // Like HarfBuzz, every shaper composes canonical equivalents and sets up
+    // fractions:
+    let font = fontkit.openSync(
+      new URL('data/composition.ttf', import.meta.url),
+    );
+    let names = (text) => font.layout(text).glyphs.map((g) => g.name);
+
+    it('composes diacritics in a Devanagari run', function () {
+      assert.deepEqual(names('\u0915 o\u0301'), ['uni0915', 'space', 'oacute']);
+    });
+
+    it('composes diacritics in a Balinese run', function () {
+      assert.deepEqual(names('\u1b13 o\u0301'), ['uni1B13', 'space', 'oacute']);
+    });
+
+    it('forms fractions in a Devanagari run', function () {
+      assert.deepEqual(names('\u0915\u0967\u2044\u0968'), [
+        'uni0915',
+        'uni0967.numr',
+        'fraction',
+        'uni0968.dnom',
+      ]);
+    });
+  });
+
   describe('glyph classes synthesized without GDEF', function () {
     // Like HarfBuzz, only non-spacing marks that aren't default ignorable are
     // marks, so the others keep their advances:
