@@ -514,6 +514,26 @@ describe('shaping', function () {
       'لَكنت',
       '2054+1810|2133+500|2300+1206|427@-96,0+0|5988+380|2322+360',
     );
+
+    it('should pause after rlig and calt, and apply mset last', function () {
+      let font = fontkit.openSync(
+        new URL('data/arabic-stages.ttf', import.meta.url),
+      );
+      assert.deepEqual(
+        font.layout('لا').glyphs.map((g) => g.name),
+        ['lam_alef.mset'],
+      );
+    });
+
+    it('should keep calt in the stage of rclt', function () {
+      let font = fontkit.openSync(
+        new URL('data/arabic-stages-rclt.ttf', import.meta.url),
+      );
+      assert.deepEqual(
+        font.layout('لا').glyphs.map((g) => g.name),
+        ['lam_alef.alt'],
+      );
+    });
   });
 
   describe('thai shaper', function () {

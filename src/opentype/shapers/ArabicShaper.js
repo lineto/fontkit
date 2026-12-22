@@ -144,7 +144,13 @@ export class ArabicShaper extends DefaultShaper {
       plan.addStage(feature, false);
     }
 
-    plan.addStage('mset');
+    // Like Uniscribe, pause between rlig and calt only for Arabic:
+    plan.addStage('rlig');
+    if (plan.script === 'arab') plan.addStage([]);
+    plan.add('calt');
+    // Keep calt in the stage of rclt, if the font has it (HarfBuzz #1573):
+    if (!hasFeature(plan.font, 'rclt')) plan.addStage([]);
+    plan.add(['liga', 'clig', 'mset']);
   }
 
   // Move modifier combining marks (hamza above or below, small high letters)
@@ -226,4 +232,10 @@ function getShapingClass(codePoint) {
   }
 
   return ShapingClasses.Non_Joining;
+}
+
+function hasFeature(font, tag) {
+  return [font.GSUB, font.GPOS].some((table) =>
+    table?.featureList.some((record) => record.tag === tag),
+  );
 }
