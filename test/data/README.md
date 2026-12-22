@@ -55,3 +55,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `kern-format3-range.ttf` is a synthetic fixture made with fontTools. Its Apple kern table has a format 0 subtable that kerns A V by -100, and a format 3 subtable for glyphs 0 and 1 only, so V is past its glyphs.
 
 `thai-pua.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Like legacy Thai fonts, it has no GSUB table, and maps the Windows private-use code points U+F70A and U+F713 to MAI EK shifted down and left, and U+F70F to YO YING without its descender. It has no GDEF table either. Its `kern` feature gives it a GPOS table with the Thai script.
+
+`thai-no-gpos.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has a GSUB table with a Thai script, but no GPOS table. Its mai ek (U+0E48) is drawn to the left of the origin, with no anchors.

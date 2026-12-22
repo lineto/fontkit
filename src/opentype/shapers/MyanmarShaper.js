@@ -174,6 +174,7 @@ export class MyanmarShaper extends DefaultShaper {
   // Fonts made for the older mymr tag use the default shaper, like HarfBuzz.
   static scripts = ['mym2'];
   static zeroMarkWidths = 'BEFORE_GPOS';
+  static fallbackPosition = false;
   // HarfBuzz clears the syllables before the other features
   static perSyllableFeatures = new Set([
     'locl',

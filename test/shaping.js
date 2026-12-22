@@ -517,6 +517,14 @@ describe('shaping', function () {
   });
 
   describe('thai shaper', function () {
+    // Like HarfBuzz, the Thai shaper does no fallback mark positioning:
+    test(
+      'should not position marks without GPOS',
+      'thai-no-gpos.ttf',
+      'ก่',
+      '1+600|2+0',
+    );
+
     // SARA AM (U+0E33) decomposition + NIKHAHIT reorder. Without the shaper, fontkit leaves U+0E33 unsplit and the GSUB chain rule for tone-mark shifting (uni0E49 → uni0E49.small) cannot fire.
     test(
       'should decompose SARA AM and shift tone mark',

@@ -15,7 +15,6 @@ export default class OTLayoutEngine {
     this.plan = null;
     this.GSUBProcessor = null;
     this.GPOSProcessor = null;
-    this.fallbackPosition = true;
 
     if (font.GSUB) {
       this.GSUBProcessor = new GSUBProcessor(font, font.GSUB);
@@ -76,6 +75,7 @@ export default class OTLayoutEngine {
     // PUA fallback for fonts without Thai GSUB) still applies.
     let shaperScript = script || glyphRun.script;
     this.shaper = Shapers.choose(shaperScript);
+    this.fallbackPosition = this.shaper.fallbackPosition;
     let requiredFeatures = [this.GSUBProcessor, this.GPOSProcessor]
       .map((processor) => processor?.requiredFeatureTag)
       .filter(Boolean);

@@ -27,6 +27,7 @@ import GlyphInfo from '../GlyphInfo';
  */
 export class ThaiShaper extends DefaultShaper {
   static scripts = ['thai', 'lao '];
+  static fallbackPosition = false;
 
   static assignFeatures(plan, glyphs) {
     super.assignFeatures(plan, glyphs);

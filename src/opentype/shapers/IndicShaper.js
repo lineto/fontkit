@@ -73,6 +73,7 @@ export class IndicShaper extends DefaultShaper {
   ];
 
   static zeroMarkWidths = 'NONE';
+  static fallbackPosition = false;
   // Not the common features, such as calt and clig, applied with pres
   static perSyllableFeatures = new Set([
     'locl',
