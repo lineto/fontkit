@@ -166,6 +166,19 @@ describe('glyph positioning', function () {
         [535, 792, 246, 372, 402, 535, 351],
       );
     });
+
+    it('should apply the other kern subtables to glyphs past a format 3 subtable', function () {
+      // kern-format3-range.ttf has a format 0 subtable that kerns A V by -100,
+      // and a format 3 subtable for the first two glyphs only:
+      let kernFont = fontkit.openSync(
+        new URL('data/kern-format3-range.ttf', import.meta.url),
+      );
+      let { positions } = kernFont.layout('AV');
+      return assert.deepEqual(
+        positions.map((p) => p.xAdvance),
+        [500, 600],
+      );
+    });
   });
 
   describe('fallback mark positioning', function () {

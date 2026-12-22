@@ -76,16 +76,16 @@ export default class KernProcessor {
           break;
 
         case 3:
-          if (left >= s.glyphCount || right >= s.glyphCount) {
-            return 0;
+          // Like HarfBuzz, don't kern glyphs past the subtable's glyphs:
+          if (left < s.glyphCount && right < s.glyphCount) {
+            val =
+              s.kernValue[
+                s.kernIndex[
+                  s.leftClass[left] * s.rightClassCount + s.rightClass[right]
+                ]
+              ];
           }
 
-          val =
-            s.kernValue[
-              s.kernIndex[
-                s.leftClass[left] * s.rightClassCount + s.rightClass[right]
-              ]
-            ];
           break;
 
         default:

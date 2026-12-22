@@ -51,3 +51,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `nested-lookup-length.ttf` is a synthetic fixture made with fontTools. Its calt feature matches a b c, ligates a b and then substitutes the third glyph, which the ligature moved out of the input sequence.
 
 `reverse-chain-backtrack.ttf` is a synthetic fixture made with fontTools. Its calt feature substitutes c after a b with a reverse chaining substitution, whose backtrack lists b before a.
+
+`kern-format3-range.ttf` is a synthetic fixture made with fontTools. Its Apple kern table has a format 0 subtable that kerns A V by -100, and a format 3 subtable for glyphs 0 and 1 only, so V is past its glyphs.
