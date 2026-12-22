@@ -1961,6 +1961,16 @@ describe('shaping', function () {
         );
       });
 
+      describe('long syllables', function () {
+        // HarfBuzz's output: any number of matras belong to one syllable.
+        test(
+          'should not insert a dotted circle after four matras',
+          'NotoSans/NotoSansDevanagari-Regular.ttf',
+          'कुूृॄॢ',
+          '25+1561|69@-454,0+0|70@-454,0+0|71@-454,0+0|72@-454,0+0|102@-454,0+0',
+        );
+      });
+
       describe('misc', function () {
         test(
           'HB-DEVA-misc-1',
