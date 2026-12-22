@@ -111,8 +111,8 @@ export class DefaultShaper {
 function composeGlyphs(shaper, font, glyphs) {
   let i = 0;
   while (i < glyphs.length) {
-    // A cluster starts at a non-mark base glyph...
-    if (glyphs[i].codePoints.length !== 1 || isMark(glyphs[i].codePoint)) {
+    // A cluster starts at a base glyph, or at a mark that has no base...
+    if (glyphs[i].codePoints.length !== 1) {
       i++;
       continue;
     }

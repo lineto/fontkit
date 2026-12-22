@@ -3771,6 +3771,14 @@ describe('shaping', function () {
       );
     });
 
+    it('reorders marks that have no base by combining class', function () {
+      // grave (ccc 230) + cedilla (ccc 202) at the start of the text:
+      assert.deepEqual(
+        font.layout('\u0300\u0327').glyphs.map((g) => g.name),
+        ['uni0327.case', 'gravecomb.case'],
+      );
+    });
+
     it('moves Arabic modifier combining marks before other marks', function () {
       // beh + fatha + hamza above: the hamza goes first (UTR #53), as in
       // HarfBuzz. Glyphs are in visual order.
