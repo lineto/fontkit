@@ -39,3 +39,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `shared-lookup.ttf` is a synthetic fixture made with fontTools. Its locl and ccmp features list the same lookup, which substitutes a by b and b by c, so it must apply only once.
 
 `required-feature.ttf` is a synthetic fixture made with fontTools. Its languages list no features, only the required feature RQD_, which substitutes a by b, so it applies to all glyphs even when disabled.
+
+`cursive-ltr.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its `curs` feature attaches the exit anchor (500, 200) of `a` to the entry anchor (0, 50) of `b`, without the RightToLeft lookup flag.

@@ -105,6 +105,22 @@ describe('glyph positioning', function () {
         [502, 718, 246, 318, 324, 496, 347],
       );
     });
+
+    it('should raise the next glyph of a left-to-right cursive attachment', function () {
+      let cursiveFont = fontkit.openSync(
+        new URL('data/cursive-ltr.ttf', import.meta.url),
+      );
+      // Without the RightToLeft flag, the second glyph hangs off the first,
+      // so it moves by the exit minus the entry y. Offsets from hb-shape.
+      let { positions } = cursiveFont.layout('ab');
+      assert.deepEqual(
+        positions.map((p) => [p.xAdvance, p.xOffset, p.yOffset]),
+        [
+          [500, 0, 0],
+          [500, 0, 150],
+        ],
+      );
+    });
   });
 
   describe('AAT features', function () {

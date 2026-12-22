@@ -154,7 +154,7 @@ export default class GPOSProcessor extends OTProcessor {
           cur.yOffset = entry.y - exit.y;
         } else {
           nextGlyph.cursiveAttachment = this.glyphIterator.index;
-          cur.yOffset = exit.y - entry.y;
+          next.yOffset = exit.y - entry.y;
         }
 
         return true;
