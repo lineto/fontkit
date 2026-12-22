@@ -29,6 +29,7 @@
 - Keep the text in the code points of the glyphs that the Thai, Lao, Indic and Universal shapers split characters into, like the clusters of HarfBuzz: the last part keeps the character, such as SARA AM, and the others get none. Glyphs that legacy Thai fonts replace with private-use glyphs keep their characters too.
 - Draw CFF glyphs that endchar builds from a base and an accent glyph, as seac did in Type 1 charstrings, instead of leaving them empty.
 - Read HVAR and VVAR delta-set index maps in format 1, whose 32-bit map count crashed reading the advances of variable fonts that use them.
+- Read the language tags of version 1 name tables from their strings, so names in those languages are found under their tags, such as `de-CH`.
 
 ### [3.1.1] - 15-12-2026
 

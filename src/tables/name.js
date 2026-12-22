@@ -24,7 +24,7 @@ let LangTagRecord = new r.Struct({
   length: r.uint16,
   tag: new r.Pointer(r.uint16, new r.String('length', 'utf16be'), {
     type: 'parent',
-    relativeTo: (ctx) => ctx.stringOffset,
+    relativeTo: (ctx) => ctx.parent.stringOffset,
   }),
 });
 

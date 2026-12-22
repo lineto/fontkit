@@ -30,6 +30,17 @@ describe('metadata', function () {
     assert.equal(font.postscriptName, 'SymbolTest-Regular');
   });
 
+  it('reads the language tags of name table format 1', function () {
+    let font = fontkit.openSync(
+      new URL('data/name-format1.ttf', import.meta.url),
+    );
+    assert.deepEqual(
+      font.name.langTags.map((langTag) => langTag.tag),
+      ['de-CH'],
+    );
+    assert.equal(font.getName('fontFamily', 'de-CH'), 'Namensformat Eins');
+  });
+
   it('keeps other names when a record has an unknown platformID', function () {
     let data = readFileSync(
       new URL('data/OpenSans/OpenSans-Regular.ttf', import.meta.url),

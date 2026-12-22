@@ -63,3 +63,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `cff-seac.otf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its Agrave and Aacute are accented glyphs that endchar draws from A and grave or acute, as seac did in Type 1 charstrings: Agrave with a width before the arguments and its accent offset by (100, 0), Aacute without a width and its accent offset by (300, 50).
 
 `hvar-index-map.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It has a weight axis from 400 to 700, and its HVAR table maps its advance widths with a DeltaSetIndexMap in format 1, with a 32-bit map count. At wght 700, its glyph a widens from 500 to 600, and its glyph b to 700.
+
+`name-format1.ttf` is a synthetic fixture made with fontTools' FontBuilder, with a version 1 name table packed by hand, since fontTools only writes version 0. Besides its English names, it has a family name, Namensformat Eins, whose language is the tag de-CH.
