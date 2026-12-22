@@ -47,3 +47,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `anchor-variations.ttf` is a synthetic fixture made with fontTools' FontBuilder and feaLib from rectangular glyphs. It has a weight axis from 400 to 700. Its `mark` feature attaches `acutecomb` to `a` with variable anchors: the base anchor moves up by 3 at wght 700, the mark anchor by 1.
 
 `mark-cursive.ttf` is a synthetic fixture made with fontTools' FontBuilder and feaLib from rectangular glyphs, like the Test4596 fonts that HarfBuzz added for its issue 4596. Its beh, teh and hah have init, medi and fina forms that its `curs` feature joins with the RightToLeft flag, each raised by 200 over the next. Its `mark` feature then attaches `fatha` above them, and its `kern` feature after that moves `beh.init` right by 50.
+
+`nested-lookup-length.ttf` is a synthetic fixture made with fontTools. Its calt feature matches a b c, ligates a b and then substitutes the third glyph, which the ligature moved out of the input sequence.

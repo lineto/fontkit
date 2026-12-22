@@ -157,6 +157,30 @@ describe('shaping', function () {
     );
 
     // required-feature.ttf was built with fontTools from this feature file,
+
+    // nested-lookup-length.ttf was built with fontTools from this feature file:
+    //
+    //   lookup LIGATURE { sub a b by ab; } LIGATURE;
+    //   lookup UPPER { sub c by C; } UPPER;
+    //
+    //   feature calt {
+    //     sub a' lookup LIGATURE b' c' lookup UPPER;
+    //   } calt;
+    test(
+      'should skip nested lookups past an input sequence that a ligature shortened',
+      'nested-lookup-length.ttf',
+      'abc',
+      '4+500|3+500',
+    );
+
+    test(
+      'should not apply nested lookups after an input sequence that a ligature shortened',
+      'nested-lookup-length.ttf',
+      'abcc',
+      '4+500|3+500|3+500',
+    );
+
+    // required-feature.ttf was built with fontTools from this feature file,
     // with RQD_ moved from the feature indexes of its languages to their
     // required feature index:
     //

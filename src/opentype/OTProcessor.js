@@ -306,6 +306,11 @@ export default class OTProcessor {
       this.glyphIterator.reset(options, glyphIndex, markFilteringSet);
       this.glyphIterator.increment(lookupRecord.sequenceIndex);
       let index = this.glyphIterator.index;
+      // Like HarfBuzz, skip records past the input sequence, which the lookups
+      // before may have shortened:
+      if (index >= end) {
+        continue;
+      }
 
       // Get the lookup and setup flags for subtables
       let lookup = this.table.lookupList.get(lookupRecord.lookupListIndex);
