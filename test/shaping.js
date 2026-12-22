@@ -4155,6 +4155,14 @@ describe('shaping', function () {
         [764],
       );
     });
+
+    it('leaves the glyph when aalt is past the last alternate', function () {
+      let { glyphs } = font.layout('A', { aalt: 3 });
+      assert.deepEqual(
+        glyphs.map((g) => g.id),
+        [3],
+      );
+    });
   });
 
   describe('FeatureVariations', function () {

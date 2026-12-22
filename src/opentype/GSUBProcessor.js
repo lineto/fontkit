@@ -129,11 +129,11 @@ export default class GSUBProcessor extends OTProcessor {
           let alt = this.userFeatures && this.userFeatures[this.currentFeature];
           let userIndex = Number.isInteger(alt) && alt > 0 ? alt - 1 : 0;
           let alternates = table.alternateSet.get(index);
-          if (userIndex >= alternates.length) {
-            userIndex = 0;
+          // Like HarfBuzz, leave the glyph if it has no such alternate:
+          if (userIndex < alternates.length) {
+            this.glyphIterator.cur.id = alternates[userIndex];
+            return true;
           }
-          this.glyphIterator.cur.id = alternates[userIndex];
-          return true;
         }
 
         return false;
