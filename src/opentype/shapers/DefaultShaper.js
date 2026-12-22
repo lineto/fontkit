@@ -28,6 +28,9 @@ const LOCAL_DIRECTIONAL_FEATURES = {
 export class DefaultShaper {
   static scripts = ['latn', 'DFLT'];
   static zeroMarkWidths = 'AFTER_GPOS';
+  // GSUB features whose lookups match only within a syllable, like
+  // HarfBuzz's F_PER_SYLLABLE
+  static perSyllableFeatures = new Set();
   // The features that, like in HarfBuzz, need ZWJ in their input and ZWNJ in
   // their context, where GSUB skips them otherwise:
   static manualZWJ = new Set();

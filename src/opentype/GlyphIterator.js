@@ -2,6 +2,8 @@ export default class GlyphIterator {
   constructor(glyphs, options, isSkippable) {
     this.glyphs = glyphs;
     this.isSkippable = isSkippable;
+    // When set, matching stops at glyphs outside this syllable
+    this.syllable = null;
     this.reset(options);
   }
 
@@ -56,7 +58,12 @@ export default class GlyphIterator {
       return null;
     }
 
-    return this.glyphs[this.index];
+    let glyph = this.glyphs[this.index];
+    if (this.syllable && glyph.shaperInfo?.syllable !== this.syllable) {
+      return null;
+    }
+
+    return glyph;
   }
 
   next(accepts) {
@@ -86,10 +93,11 @@ export default class GlyphIterator {
   increment(count = 1, accepts) {
     let dir = count < 0 ? -1 : 1;
     count = Math.abs(count);
+    let glyph = this.cur;
     while (count--) {
-      this.move(dir, count === 0 ? accepts : null);
+      glyph = this.move(dir, count === 0 ? accepts : null);
     }
 
-    return this.glyphs[this.index];
+    return glyph;
   }
 }

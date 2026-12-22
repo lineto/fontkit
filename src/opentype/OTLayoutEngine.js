@@ -79,6 +79,7 @@ export default class OTLayoutEngine {
     this.plan = new ShapingPlan(this.font, shaperScript, glyphRun.direction);
     this.shaper.plan(this.plan, this.glyphInfos, glyphRun.features);
     if (this.GSUBProcessor) {
+      this.GSUBProcessor.perSyllableFeatures = this.shaper.perSyllableFeatures;
       // GSUB skips the joiners depending on the shaper's features:
       this.GSUBProcessor.shaper = this.shaper;
     }
