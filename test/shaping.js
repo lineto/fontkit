@@ -66,6 +66,16 @@ describe('shaping', function () {
     );
   });
 
+  describe('dist feature', function () {
+    // HarfBuzz's output: dist applies in every script, like kern.
+    test(
+      'should apply dist outside the Indic shapers',
+      'dist.ttf',
+      'AV',
+      '1+400|2+500',
+    );
+  });
+
   describe('lookup application', function () {
     // lookup-continuation.ttf was built with fontTools from this feature file,
     // and the expected results are HarfBuzz's:

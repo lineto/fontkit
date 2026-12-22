@@ -69,3 +69,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `name-format1.ttf` is a synthetic fixture made with fontTools' FontBuilder, with a version 1 name table packed by hand, since fontTools only writes version 0. Besides its English names, it has a family name, Namensformat Eins, whose language is the tag de-CH.
 
 `colr-palettes.ttf` is a synthetic fixture made with fontTools' FontBuilder, with a CPAL table packed by hand. Its U+0061 is a COLRv0 glyph with three layers, which use the colors 0 and 1 of the palette and the foreground color, index 0xFFFF. It has two palettes: palette 0 is red and green, palette 1 blue and white, and the color records of palette 1 come first, so palette 0 starts at record 2.
+
+`dist.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its `dist` feature moves A and V 100 units closer together.

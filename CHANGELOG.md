@@ -35,6 +35,7 @@
 - Return `null` as the color of COLR layers drawn in the foreground color, palette index 0xFFFF, which was `undefined` and made `render()` throw. `render()` draws them in the context's fill color, and leaves that color as it was.
 - Return the control box of WOFF2 glyphs as `cbox`, with their off-curve points, instead of their bounding box.
 - Apply the kern table across marks and default ignorables like HarfBuzz
+- Apply the dist feature in every horizontal script like HarfBuzz, not just in the Indic and Universal shapers, so fonts that shape Devanagari without Indic GSUB features, such as Circular20 Devanagari, get their spacing.
 
 ### [3.1.1] - 15-12-2026
 
