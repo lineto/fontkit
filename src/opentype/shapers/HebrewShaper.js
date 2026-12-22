@@ -1,4 +1,3 @@
-import { getCombiningClass } from 'unicode-properties';
 import { DefaultShaper } from './DefaultShaper';
 
 /**
@@ -22,7 +21,25 @@ export class HebrewShaper extends DefaultShaper {
     if (!hasGposMark(plan.font)) {
       composeHebrew(glyphs, plan.font);
     }
-    reorderMarksHebrew(glyphs);
+  }
+
+  // Swap sheva or hiriq with a following meteg or below mark, if patah or
+  // qamats comes before them, in the modified combining classes:
+  // @override
+  static reorderMarks(characters, start, end) {
+    for (let i = start + 2; i < end; i++) {
+      let [c0, c1, c2] = characters
+        .slice(i - 2, i + 1)
+        .map((character) => character.combiningClass);
+      if (
+        (c0 === 20 || c0 === 21) && // patah or qamats
+        (c1 === 22 || c1 === 23) && // sheva or hiriq
+        (c2 === 25 || c2 === 220) // meteg or below
+      ) {
+        [characters[i - 1], characters[i]] = [characters[i], characters[i - 1]];
+        break;
+      }
+    }
   }
 }
 
@@ -122,57 +139,6 @@ function composeHebrew(glyphs, font) {
       glyphs.splice(i + 1, consumed - 1);
     }
     i++;
-  }
-}
-
-// Hebrew codepoint sets used by the reorder rule. Detecting by codepoint
-// (rather than HarfBuzz's modified combining class) lets us fire on both
-// canonical NFC input (sheva/hiriq → patah/qamats → meteg) and on HB's
-// post-modified-sort order (patah/qamats → sheva/hiriq → meteg); the rule
-// catches the triplet regardless of how the host normalised the marks.
-function isPatahOrQamats(cp) {
-  return cp === 0x05b7 || cp === 0x05b8;
-}
-function isShevaOrHiriq(cp) {
-  return cp === 0x05b0 || cp === 0x05b4;
-}
-function isMetegOrBelow(cp) {
-  if (cp === 0x05bd) return true; // meteg
-  const ccc = getCombiningClass(cp);
-  // Hebrew taamim below the base: covers CCC=220 (Below) and the
-  // attached/below-right classes used by U+059A/U+05AD etc.
-  return (
-    ccc === 'Below' ||
-    ccc === 'Below_Right' ||
-    ccc === 'Below_Left' ||
-    ccc === 'Attached_Below'
-  );
-}
-
-// Per `reorder_marks_hebrew`: when a patah/qamats, sheva/hiriq and
-// meteg/below taam appear together as the last three marks of a syllable,
-// reorder them so the meteg settles next to the base. The rule fires for
-// any permutation of the three — HarfBuzz reaches this state after its
-// modified-CCC normalisation, fontkit reaches it directly from NFC.
-function reorderMarksHebrew(glyphs) {
-  for (let i = 2; i < glyphs.length; i++) {
-    const triplet = [glyphs[i - 2], glyphs[i - 1], glyphs[i]];
-    const cps = triplet.map((g) => g.codePoint);
-    if (
-      cps.some((cp) => isPatahOrQamats(cp)) &&
-      cps.some((cp) => isShevaOrHiriq(cp)) &&
-      cps.some((cp) => isMetegOrBelow(cp))
-    ) {
-      // Settle to [patah/qamats, meteg/below, sheva/hiriq] — the order
-      // HarfBuzz emits after its swap.
-      const patah = triplet.find((g) => isPatahOrQamats(g.codePoint));
-      const sheva = triplet.find((g) => isShevaOrHiriq(g.codePoint));
-      const meteg = triplet.find((g) => isMetegOrBelow(g.codePoint));
-      glyphs[i - 2] = patah;
-      glyphs[i - 1] = meteg;
-      glyphs[i] = sheva;
-      break;
-    }
   }
 }
 

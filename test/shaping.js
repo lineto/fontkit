@@ -709,12 +709,29 @@ describe('shaping', function () {
       '14@506,0+0|22@744,0+0|18@740,0+0|28+1048',
     );
 
-    // Same triplet but in non-canonical CCC order — alef + patah(17) + sheva(10) + meteg(22). HarfBuzz reaches this layout after its modified-CCC sort; fontkit may see it directly from a host that didn't NFC-normalise the input. The reorder catches the triplet by codepoint identity (any permutation of patah/qamats, sheva/hiriq, meteg/below), not by Unicode CCC, so it fires either way.
+    // Same triplet but in non-canonical CCC order — alef + patah(17) + sheva(10) + meteg(22). The marks are sorted by their modified combining classes first, so the reorder fires either way.
     test(
       'should reorder marks regardless of input order',
       'Hebrew/TaameyFrankCLM.ttf',
       String.fromCodePoint(0x05d0, 0x05b7, 0x05b0, 0x05bd),
       '11@506,0+0|22@744,0+0|17@739,0+0|28+1048',
+    );
+
+    test(
+      'should reorder the marks of every base',
+      'Hebrew/TaameyFrankCLM.ttf',
+      'אְַֽ אְַֽ',
+      '11@506,0+0|22@744,0+0|17@739,0+0|28+1048|1+682|' +
+        '11@506,0+0|22@744,0+0|17@739,0+0|28+1048',
+    );
+
+    // Like HarfBuzz, swap sheva only with marks of the class below, not with
+    // the below right yetiv (U+059A):
+    test(
+      'should not reorder sheva with a below right mark',
+      'Hebrew/TaameyFrankCLM.ttf',
+      String.fromCodePoint(0x05d0, 0x05b0, 0x05b7, 0x059a),
+      '0+942|11@269,0+0|17@591,0+0|28+1048',
     );
   });
 
