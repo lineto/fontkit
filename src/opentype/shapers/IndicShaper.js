@@ -22,6 +22,10 @@ const { decompositions } = useData;
 const trie = new UnicodeTrie(decodeBase64(indicTrieBase64));
 const stateMachine = new StateMachine(indicMachine);
 
+// The letters that HarfBuzz doesn't decompose, unlike Unicode: Devanagari and
+// Bengali rra, Bengali rha and Tamil au.
+const UNDECOMPOSED = new Set([0x0931, 0x09dc, 0x09dd, 0x0b94]);
+
 // The Indic and Khmer features that need both joiners, as in HarfBuzz:
 const MANUAL_JOINER_FEATURES = new Set([
   'nukt',
@@ -74,6 +78,7 @@ export class IndicShaper extends DefaultShaper {
 
   static zeroMarkWidths = 'NONE';
   static fallbackPosition = false;
+  static keepsLoneCharacters = false;
   // Not the common features, such as calt and clig, applied with pres
   static perSyllableFeatures = new Set([
     'locl',
@@ -146,6 +151,19 @@ export class IndicShaper extends DefaultShaper {
       plan.script[plan.script.length - 1] !== '2';
 
     // TODO: turn off kern (Khmer) and liga features.
+  }
+
+  static decompose(codePoint) {
+    return UNDECOMPOSED.has(codePoint)
+      ? [codePoint]
+      : super.decompose(codePoint);
+  }
+
+  static compose(first, second) {
+    // Unicode excludes Bengali yya from composition, HarfBuzz composes it:
+    return first === 0x09af && second === 0x09bc
+      ? 0x09df
+      : super.compose(first, second);
   }
 
   static assignFeatures(plan, glyphs) {

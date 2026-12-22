@@ -39,6 +39,7 @@
 - Allow any number of consonants, matras and accents in an Indic syllable like HarfBuzz, so longer ones no longer break into two with a dotted circle.
 - Treat each character outside an Indic or USE syllable as a cluster of its own like HarfBuzz, so ccmp no longer joins two of them.
 - Report no code points for dotted circles inserted into broken syllables, so mapping glyphs back to text no longer adds U+25CC.
+- Normalize lone letters in Indic, USE and Myanmar runs like HarfBuzz, so U+095F य़ shapes the same as U+092F U+093C, keep Bengali U+09DC and U+09DD whole before a sign, and compose U+09DF.
 
 ### [3.1.1] - 15-12-2026
 

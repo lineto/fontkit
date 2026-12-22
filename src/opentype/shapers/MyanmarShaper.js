@@ -175,6 +175,7 @@ export class MyanmarShaper extends DefaultShaper {
   static scripts = ['mym2'];
   static zeroMarkWidths = 'BEFORE_GPOS';
   static fallbackPosition = false;
+  static keepsLoneCharacters = false;
   // HarfBuzz clears the syllables before the other features
   static perSyllableFeatures = new Set([
     'locl',

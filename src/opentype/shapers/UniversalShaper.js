@@ -80,6 +80,7 @@ export class UniversalShaper extends DefaultShaper {
 
   static zeroMarkWidths = 'BEFORE_GPOS';
   static fallbackPosition = false;
+  static keepsLoneCharacters = false;
   // HarfBuzz clears the syllables before the topographical features
   static perSyllableFeatures = new Set([
     'locl',

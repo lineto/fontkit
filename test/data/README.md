@@ -73,3 +73,5 @@ fonts are included in the subfolders for each family, along with the font files 
 `dist.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. Its `dist` feature moves A and V 100 units closer together.
 
 `cluster-ccmp.ttf` is a synthetic Devanagari fixture made with fontTools' FontBuilder from rectangular glyphs. Its `ccmp` feature joins U+0302 and U+0303 into one glyph. After ka, HarfBuzz keeps them apart: neither belongs to an Indic syllable, so each is a cluster of its own, and `ccmp` matches only within one.
+
+`indic-normalization.ttf` is a synthetic fixture made with fontTools' FontBuilder from rectangular glyphs. It maps precomposed letters of Devanagari, Bengali, Gurmukhi, Tamil, Balinese and Myanmar, their parts, some signs, and U+2126 and U+212B with their canonical equivalents. Its GSUB table lists these scripts, but has only an unrelated `ss01` feature, so the glyphs show how the text was normalized.
