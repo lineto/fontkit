@@ -1,6 +1,10 @@
 import KernProcessor from './KernProcessor';
 import UnicodeLayoutEngine from './UnicodeLayoutEngine';
-import { getMirror, getMirroredGlyph } from './BidiMirroring';
+import {
+  getMirror,
+  getMirroredGlyph,
+  joinMirroredSequences,
+} from './BidiMirroring';
 import GlyphRun from './GlyphRun';
 import GlyphPosition from './GlyphPosition';
 import * as Script from './Script';
@@ -66,6 +70,7 @@ export default class LayoutEngine {
     // right-to-left text when the font has glyphs for them.
     let mirrors = null;
     if (glyphRun.direction === 'rtl') {
+      glyphRun.glyphs = joinMirroredSequences(this.font, glyphRun.glyphs);
       mirrors = glyphRun.glyphs.map((glyph) => getMirror(this.font, glyph));
       glyphRun.glyphs = glyphRun.glyphs.map((glyph, i) =>
         mirrors[i] ? getMirroredGlyph(this.font, glyph, mirrors[i]) : glyph,

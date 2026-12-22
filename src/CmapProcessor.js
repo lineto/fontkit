@@ -80,7 +80,7 @@ export default class CmapProcessor {
     return null;
   }
 
-  lookup(codepoint, variationSelector) {
+  lookup(codepoint) {
     // If there is no Unicode cmap in this font, we need to re-encode
     // the codepoint in the encoding that the cmap supports.
     if (this.encoding) {
@@ -91,13 +91,6 @@ export default class CmapProcessor {
         if (!codepoint) {
           return 0;
         }
-      }
-
-      // Otherwise, try to get a Unicode variation selector for this codepoint if one is provided.
-    } else if (variationSelector) {
-      let gid = this.getVariationSelector(codepoint, variationSelector);
-      if (gid) {
-        return gid;
       }
     }
 
@@ -213,7 +206,7 @@ export default class CmapProcessor {
             : 0,
       ) !== -1
     ) {
-      return 0;
+      return this.lookup(codepoint);
     }
 
     if (sel.nonDefaultUVS) {

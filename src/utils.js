@@ -72,6 +72,12 @@ export class Version16Dot16 {
 
 export const version16Dot16 = new Version16Dot16();
 
+export function isVariationSelector(code) {
+  return (
+    (0xfe00 <= code && code <= 0xfe0f) || (0xe0100 <= code && code <= 0xe01ef)
+  );
+}
+
 export function isDefaultIgnorable(ch) {
   // From DerivedCoreProperties.txt in the Unicode database,
   // minus U+115F, U+1160, U+3164 and U+FFA0, which is what

@@ -4070,11 +4070,11 @@ describe('shaping', function () {
     );
 
     it('mirrors characters followed by a variation selector', function () {
-      // fontkit draws the selector with its base, where HarfBuzz gives it a
-      // glyph of its own:
+      // The selector is not part of a variation sequence of the font, so it
+      // gets a glyph of its own, which layout hides:
       assert.deepEqual(
         ids('amiri/amiri-regular.ttf', '(س)\ufe01'),
-        [11, 400, 12],
+        [3, 11, 400, 12],
       );
     });
 

@@ -1,3 +1,5 @@
+import { isVariationSelector } from '../utils';
+
 // Pairs of characters that mirror each other, from the Bidi_Mirroring_Glyph
 // property in BidiMirroring.txt of Unicode 18.0.0
 // (https://www.unicode.org/Public/18.0.0/ucd/BidiMirroring.txt).
@@ -80,19 +82,39 @@ export function getMirror(font, glyph) {
 }
 
 /**
+ * Joins characters with the variation selector after them where the font has
+ * that variation sequence only for their mirror, and so mapped the two to
+ * glyphs of their own.
+ */
+export function joinMirroredSequences(font, glyphs) {
+  let joined = [];
+  for (let glyph of glyphs) {
+    let base = joined.at(-1);
+    let [codePoint] = glyph.codePoints;
+    if (
+      base?.codePoints.length === 1 &&
+      isVariationSelector(codePoint) &&
+      font._cmapProcessor.getVariationSelector(getMirror(font, base), codePoint)
+    ) {
+      joined.pop();
+      glyph = font.getGlyph(base.id, [...base.codePoints, codePoint]);
+    }
+    joined.push(glyph);
+  }
+  return joined;
+}
+
+/**
  * Returns the glyph for the mirror of a glyph's character, followed by its
  * variation selector if it has one. The glyph keeps the original code
  * points, so text extraction still reports the original character.
  */
 export function getMirroredGlyph(font, glyph, mirror) {
-  let id = font._cmapProcessor.lookup(mirror, glyph.codePoints[1]);
+  let cmap = font._cmapProcessor;
+  let variationSelector = glyph.codePoints[1];
+  let id =
+    (variationSelector &&
+      cmap.getVariationSelector(mirror, variationSelector)) ||
+    cmap.lookup(mirror);
   return font.getGlyph(id, glyph.codePoints);
-}
-
-// The variation selectors that glyphsForString maps with their base
-function isVariationSelector(codePoint) {
-  return (
-    (0xfe00 <= codePoint && codePoint <= 0xfe0f) ||
-    (0xe0100 <= codePoint && codePoint <= 0xe01ef)
-  );
 }

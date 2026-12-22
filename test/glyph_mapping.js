@@ -101,6 +101,38 @@ describe('character to glyph mapping', function () {
       );
     });
 
+    it('should keep variation selectors that are not in a sequence of the font', function () {
+      let font = fontkit.openSync(
+        new URL('data/fonttest/TestCMAP14.otf', import.meta.url),
+      );
+      // U+E0102 has no sequence with U+82A6, and the others follow a selector:
+      let glyphs = font.glyphsForString(
+        '\u{E0100}\u{82a6}\u{E0102}\u{82a6}\u{E0100}\u{E0101}',
+      );
+      assert.deepEqual(
+        glyphs.map((g) => [g.id, g.codePoints]),
+        [
+          [0, [0xe0100]],
+          [1, [0x82a6]],
+          [0, [0xe0102]],
+          [1, [0x82a6, 0xe0100]],
+          [0, [0xe0101]],
+        ],
+      );
+    });
+
+    it('should hide unmatched variation selectors in layout', function () {
+      let font = fontkit.openSync(
+        new URL('data/FiraSans/FiraSans-Regular.ttf', import.meta.url),
+      );
+      let { glyphs, positions } = font.layout('a\ufe0fb');
+      assert.deepEqual(
+        glyphs.map((g) => g.name),
+        ['a', 'space', 'b'],
+      );
+      assert.equal(positions[1].xAdvance, 0);
+    });
+
     it('should support non-default variation sequences when the selector also has default ones', function () {
       // In Noto Sans CJK JP, U+FE00 has a default UVS entry for U+3001 and a non-default one for U+4FAE
       let font = fontkit.openSync(
@@ -196,7 +228,7 @@ describe('character to glyph mapping', function () {
       let glyphs = font.glyphsForString('\uf061\ufe00a\ufe00');
       assert.deepEqual(
         glyphs.map((g) => g.id),
-        [5, 4],
+        [5, 4, 0],
       );
     });
 

@@ -30,6 +30,7 @@
 - Draw CFF glyphs that endchar builds from a base and an accent glyph, as seac did in Type 1 charstrings, instead of leaving them empty.
 - Read HVAR and VVAR delta-set index maps in format 1, whose 32-bit map count crashed reading the advances of variable fonts that use them.
 - Read the language tags of version 1 name tables from their strings, so names in those languages are found under their tags, such as `de-CH`.
+- Keep variation selectors that are not part of a variation sequence of the font as glyphs of their own, which layout hides like other default ignorables, as HarfBuzz does, instead of dropping them.
 
 ### [3.1.1] - 15-12-2026
 
